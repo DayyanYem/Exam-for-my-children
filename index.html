@@ -129,6 +129,225 @@
   .btn-primary:active { transform: translateY(0); }
   .btn-primary svg { width: 16px; height: 16px; stroke: var(--navy); fill: none; stroke-width: 2.5; stroke-linecap: round; }
 
+
+  /* ── HISTORY ── */
+  .history-section {
+    margin-top: 36px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .history-heading {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-dim);
+    margin-bottom: 12px; text-align: center;
+  }
+  .history-row {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 8px; font-size: 13px;
+  }
+  .history-num  { color: var(--text-dim); flex-shrink: 0; font-size: 11px; font-weight: 600; min-width: 22px; }
+  .history-date { color: var(--text-dim); flex-shrink: 0; font-size: 12px; }
+  .history-score{ font-weight: 600; color: var(--text); flex: 1; text-align: center; }
+  .history-time { color: var(--text-muted); font-size: 12px; flex-shrink: 0; }
+  .history-pct  { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; flex-shrink: 0; }
+  .history-pct.pass { background: rgba(61,190,122,0.12); color: var(--correct); border: 1px solid rgba(61,190,122,0.25); }
+  .history-pct.fail { background: rgba(224,85,85,0.1);  color: var(--wrong);   border: 1px solid rgba(224,85,85,0.2); }
+  .history-empty{ text-align: center; color: var(--text-dim); font-size: 13px; padding: 20px 0; }
+  .history-tab-clean  { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; flex-shrink: 0; background: rgba(61,190,122,0.1); color: var(--correct); border: 1px solid rgba(61,190,122,0.2); }
+  .history-tab-flagged{ font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; flex-shrink: 0; background: rgba(224,85,85,0.08); color: var(--wrong); border: 1px solid rgba(224,85,85,0.18); }
+
+  .clear-history-link {
+    font-size: 12px; color: var(--text-dim); cursor: pointer;
+    text-decoration: underline; text-underline-offset: 3px;
+    transition: color var(--transition);
+  }
+  .clear-history-link:hover { color: var(--wrong); }
+
+  /* ── PASSWORD MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(13,19,33,0.85);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-box {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    width: 100%; max-width: 360px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+  .modal-icon {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: rgba(224,85,85,0.1);
+    border: 1px solid rgba(224,85,85,0.25);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .modal-icon svg { width: 22px; height: 22px; stroke: var(--wrong); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .modal-title { font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin-bottom: 8px; }
+  .modal-subtitle { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6; }
+  .modal-input {
+    width: 100%;
+    background: var(--navy-card);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 500;
+    padding: 11px 14px; text-align: center;
+    outline: none; letter-spacing: 0.15em;
+    transition: border-color var(--transition);
+    margin-bottom: 8px;
+  }
+  .modal-input:focus { border-color: rgba(201,168,76,0.5); }
+  .modal-error {
+    font-size: 12px; color: var(--wrong);
+    margin-bottom: 16px; display: none;
+  }
+  .modal-actions { display: flex; gap: 10px; margin-top: 8px; }
+  .modal-actions .btn-ghost { flex: 1; justify-content: center; }
+  .modal-actions .btn-danger {
+    flex: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(224,85,85,0.15);
+    color: var(--wrong);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    padding: 11px 20px;
+    border: 1px solid rgba(224,85,85,0.35); border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .modal-actions .btn-danger:hover { background: rgba(224,85,85,0.25); border-color: rgba(224,85,85,0.5); }
+
+  /* ── TIME BADGE (review screen) ── */
+  .time-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600; color: var(--text-muted);
+    background: var(--navy-card);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 3px 10px; border-radius: 20px;
+    margin-left: 10px; letter-spacing: 0.04em;
+  }
+  .time-badge svg { width: 11px; height: 11px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; }
+
+
+  /* ── TIME BREAKDOWN SCREEN ── */
+  .breakdown-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .breakdown-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; color: var(--text);
+  }
+
+  .breakdown-stats {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .bstat {
+    flex: 1; min-width: 120px;
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    text-align: center;
+  }
+  .bstat-val  { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--text); }
+  .bstat-lbl  { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-top: 4px; }
+
+  .breakdown-list { display: flex; flex-direction: column; gap: 6px; }
+
+  .bd-row {
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color var(--transition);
+  }
+  .bd-row:hover { border-color: rgba(201,168,76,0.3); }
+  .bd-row.open  { border-color: rgba(201,168,76,0.35); }
+
+  .bd-summary {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 18px;
+  }
+  .bd-qnum {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--text-dim); flex-shrink: 0; min-width: 30px;
+  }
+  .bd-preview {
+    flex: 1; font-size: 13px; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .bd-time {
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    flex-shrink: 0; min-width: 48px; text-align: right;
+  }
+  .bd-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .bd-dot.correct { background: var(--correct); }
+  .bd-dot.wrong   { background: var(--wrong); }
+  .bd-dot.no-ans  { background: var(--no-ans); }
+  .bd-chevron {
+    flex-shrink: 0; width: 16px; height: 16px;
+    stroke: var(--text-dim); fill: none; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round;
+    transition: transform var(--transition);
+  }
+  .bd-row.open .bd-chevron { transform: rotate(180deg); }
+
+  .bd-detail {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .bd-row.open .bd-detail { display: block; }
+
+  .bd-qtext {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem; line-height: 1.5;
+    color: var(--text); margin: 14px 0 14px;
+    white-space: pre-line;
+  }
+  .bd-opts { display: flex; flex-direction: column; gap: 8px; }
+  .bd-opt {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: var(--radius-sm);
+    font-size: 13px; border: 1px solid transparent;
+  }
+  .bd-opt.neutral  { background: var(--navy-card); border-color: rgba(255,255,255,0.06); color: var(--text-muted); }
+  .bd-opt.correct  { background: rgba(61,190,122,0.1); border-color: rgba(61,190,122,0.35); color: var(--text); }
+  .bd-opt.wrong    { background: rgba(224,85,85,0.08); border-color: rgba(224,85,85,0.3);  color: var(--text); }
+  .bd-opt .opt-letter {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-muted);
+  }
+  .bd-opt.correct .opt-letter { background: var(--correct); border-color: var(--correct); color: #fff; }
+  .bd-opt.wrong   .opt-letter { background: var(--wrong);   border-color: var(--wrong);   color: #fff; }
+  .bd-opt-tag {
+    margin-left: auto; flex-shrink: 0;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 20px;
+  }
+  .bd-opt.correct .bd-opt-tag { background: rgba(61,190,122,0.15); color: var(--correct); border: 1px solid rgba(61,190,122,0.3); }
+  .bd-opt.wrong   .bd-opt-tag { background: rgba(224,85,85,0.12);  color: var(--wrong);   border: 1px solid rgba(224,85,85,0.25); }
+
   /* ── QUIZ SCREEN ── */
   .quiz-header {
     display: flex; align-items: center; justify-content: space-between;
@@ -622,6 +841,7 @@
         Start
         <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
+      <div id="history-section" class="history-section"></div>
     </div>
   </div>
 
@@ -741,6 +961,10 @@
         <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
         Retry
       </button>
+      <button class="btn-ghost" onclick="showTimeBreakdown()">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Time breakdown
+      </button>
       <button class="btn-ghost" id="review-btn" onclick="startReview()">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         Review failed
@@ -750,6 +974,20 @@
         <span>Home</span>
       </button>
     </div>
+  </div>
+
+  <!-- TIME BREAKDOWN SCREEN -->
+  <div id="screen-breakdown" class="screen">
+    <div class="breakdown-header">
+      <button class="btn-ghost" onclick="show('screen-results')">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to results
+      </button>
+      <div class="breakdown-title">Time Breakdown</div>
+      <div style="width:120px"></div>
+    </div>
+    <div class="breakdown-stats" id="breakdown-stats"></div>
+    <div class="breakdown-list" id="breakdown-list"></div>
   </div>
 
   <!-- REVIEW SCREEN -->
@@ -763,7 +1001,7 @@
     </div>
 
     <div class="review-card">
-      <div class="review-qnum" id="review-qnum">Question 1</div>
+      <div style="display:flex;align-items:center;margin-bottom:12px;"><div class="review-qnum" id="review-qnum" style="margin-bottom:0">Question 1</div><span class="time-badge" id="review-time-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span id="review-time-val">—</span></span></div>
       <div class="review-qtext" id="review-qtext"></div>
     </div>
 
@@ -1132,8 +1370,11 @@ function goHome() { clearInterval(timer); show('screen-start'); }
 
 function startQuiz() {
   current = 0;
-  answers = new Array(QUESTIONS.length).fill(NO_ANSWER_IDX);
+  answers     = new Array(QUESTIONS.length).fill(NO_ANSWER_IDX);
+  timePerQ    = new Array(QUESTIONS.length).fill(0);
+  shuffleMaps = QUESTIONS.map(() => shuffle([0,1,2,3]));
   elapsed = 0;
+  qStartTime = 0;
   tabSwitchCount = 0;
   trackingActive = true;
   show('screen-quiz');
@@ -1149,7 +1390,7 @@ function buildBubbles() {
     const b = document.createElement('button');
     b.textContent = i + 1;
     b.className = 'bubble';
-    b.onclick = () => { current = i; renderQuestion(); };
+    b.onclick = () => { recordTimeOnQuestion(); current = i; renderQuestion(); };
     b.id = `bubble-${i}`;
     grid.appendChild(b);
   });
@@ -1197,12 +1438,13 @@ function renderQuestion() {
   const grid = document.getElementById('options-grid');
   grid.innerHTML = '';
 
-  // Render A–D options from question data
-  q.opts.forEach((opt, i) => {
+  // Render A–D options in shuffled display order
+  const map = shuffleMaps[current] || [0,1,2,3];
+  map.forEach((origIdx, displayPos) => {
     const btn = document.createElement('button');
-    btn.className = 'opt' + (answers[current] === i ? ' selected' : '');
-    btn.innerHTML = `<span class="opt-letter">${labels[i]}</span>${opt}`;
-    btn.onclick = () => selectOption(i);
+    btn.className = 'opt' + (answers[current] === origIdx ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-letter">${labels[displayPos]}</span>${q.opts[origIdx]}`;
+    btn.onclick = () => selectOption(origIdx);
     grid.appendChild(btn);
   });
 
@@ -1220,26 +1462,34 @@ function renderQuestion() {
   updateBubbles();
 }
 
-function selectOption(idx) {
-  answers[current] = idx;
-  const allOpts = document.querySelectorAll('.opt');
-  allOpts.forEach((btn, i) => {
-    btn.classList.toggle('selected', i === idx);
+function selectOption(origIdx) {
+  answers[current] = origIdx;
+  const map = shuffleMaps[current] || [0,1,2,3];
+  const allOpts = document.querySelectorAll('#options-grid .opt');
+  allOpts.forEach((btn, displayPos) => {
+    if (displayPos < map.length) {
+      btn.classList.toggle('selected', map[displayPos] === origIdx);
+    } else {
+      btn.classList.toggle('selected', origIdx === NO_ANSWER_IDX);
+    }
   });
   updateBubbles();
 }
 
 function prevQuestion() {
   if (current === 0) return;
+  recordTimeOnQuestion();
   current--;
   renderQuestion();
 }
 
 function nextQuestion() {
   if (current === QUESTIONS.length - 1) {
+    recordTimeOnQuestion();
     showConfirm();
     return;
   }
+  recordTimeOnQuestion();
   current++;
   renderQuestion();
 }
@@ -1259,6 +1509,7 @@ function showConfirm() {
 
 function goBackToQuiz() {
   // Resume timer from where it left off
+  qStartTime = elapsed;
   startTimer();
   show('screen-quiz');
   renderQuestion();
@@ -1267,6 +1518,33 @@ function goBackToQuiz() {
 // ── REVIEW MODE ──
 let reviewQueue = [];   // indices of failed questions
 let reviewIdx   = 0;   // current position in reviewQueue
+
+// ── SHUFFLE (feature 3) ──
+let shuffleMaps = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ── TIME PER QUESTION (feature 7) ──
+let timePerQ   = [];
+let qStartTime = 0;
+
+function recordTimeOnQuestion() {
+  if (!timePerQ.length) return;
+  timePerQ[current] += elapsed - qStartTime;
+  qStartTime = elapsed;
+}
+
+function fmtTime(s) {
+  if (s < 60) return s + 's';
+  return Math.floor(s / 60) + 'm ' + (s % 60) + 's';
+}
 
 function startReview() {
   // Build queue of failed questions (wrong answer OR no answer)
@@ -1308,6 +1586,8 @@ function renderReview() {
 
   document.getElementById('review-qnum').textContent  = `Question ${qi + 1}`;
   document.getElementById('review-qtext').textContent = q.q;
+  const tv = document.getElementById('review-time-val');
+  if (tv) tv.textContent = timePerQ[qi] > 0 ? fmtTime(timePerQ[qi]) : '—';
   document.getElementById('review-counter').textContent =
     `${reviewIdx + 1} / ${reviewQueue.length} failed`;
 
@@ -1370,11 +1650,13 @@ function goToQuestion() {
     return;
   }
   input.value = '';
+  recordTimeOnQuestion();
   current = n - 1;
   renderQuestion();
 }
 
 function showResults() {
+  recordTimeOnQuestion();
   clearInterval(timer);
   trackingActive = false;
   document.getElementById('tab-toast').classList.remove('visible');
@@ -1434,7 +1716,182 @@ function showResults() {
     arc.style.stroke = pct >= 80 ? 'var(--correct)' : pct >= 50 ? 'var(--gold)' : 'var(--wrong)';
   }, 100);
 
+  // Save attempt to history
+  try {
+    const hist = JSON.parse(localStorage.getItem('mmExamHistory') || '[]');
+    hist.unshift({ date: new Date().toISOString(), score, total: QUESTIONS.length, elapsed, passed, tabs: tabSwitchCount });
+    localStorage.setItem('mmExamHistory', JSON.stringify(hist.slice(0, 10)));
+    renderHistory();
+  } catch(e) {}
 }
+
+// ── ATTEMPT HISTORY (feature 6) ──
+function renderHistory() {
+  const el = document.getElementById('history-section');
+  if (!el) return;
+  try {
+    const hist = JSON.parse(localStorage.getItem('mmExamHistory') || '[]');
+    if (hist.length === 0) {
+      el.innerHTML = '<div class="history-empty">No attempts yet — your scores will appear here.</div>';
+      return;
+    }
+    const rows = hist.map((h, idx) => {
+      const d    = new Date(h.date);
+      const date = d.toLocaleDateString('en-ZA', { day: '2-digit', month: 'short', year: '2-digit' });
+      const time = d.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' });
+      const pct  = Math.round((h.score / h.total) * 100);
+      const dur  = fmtTime(h.elapsed);
+      const tabs = (h.tabs === undefined || h.tabs === 0)
+        ? `<span class="history-tab-clean">✓ Clean</span>`
+        : `<span class="history-tab-flagged">${h.tabs} switch${h.tabs > 1 ? 'es' : ''}</span>`;
+      return `<div class="history-row">
+        <span class="history-num">#${idx + 1}</span>
+        <span class="history-date">${date} ${time}</span>
+        <span class="history-score">${h.score} / ${h.total}</span>
+        <span class="history-time">⏱ ${dur}</span>
+        ${tabs}
+        <span class="history-pct ${h.passed ? 'pass' : 'fail'}">${pct}%</span>
+      </div>`;
+    }).join('');
+    el.innerHTML =
+      '<div class="history-heading">Past Attempts</div>' + rows +
+      '<div style="text-align:center;margin-top:14px;">' +
+      '<span class="clear-history-link" onclick="promptClearHistory()">Clear history</span>' +
+      '</div>';
+  } catch(e) { el.innerHTML = ''; }
+}
+
+// ── CLEAR HISTORY WITH PASSWORD ──
+const HISTORY_HASH = 'aa1be933fec0f68c7d1ef42b15259b73f88c582d5f535753d9ad647394deefe8';
+
+function promptClearHistory() {
+  document.getElementById('clear-modal').classList.add('active');
+  document.getElementById('clear-pw-input').value = '';
+  document.getElementById('clear-pw-error').style.display = 'none';
+  setTimeout(() => document.getElementById('clear-pw-input').focus(), 50);
+}
+
+function closeClearModal() {
+  document.getElementById('clear-modal').classList.remove('active');
+}
+
+async function confirmClearHistory() {
+  const val = document.getElementById('clear-pw-input').value;
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(val));
+  const hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  if (hash === HISTORY_HASH) {
+    localStorage.removeItem('mmExamHistory');
+    closeClearModal();
+    renderHistory();
+  } else {
+    const err = document.getElementById('clear-pw-error');
+    err.style.display = 'block';
+    document.getElementById('clear-pw-input').value = '';
+    document.getElementById('clear-pw-input').focus();
+  }
+}
+
+renderHistory();
+
+// ── TIME BREAKDOWN (new feature) ──
+function showTimeBreakdown() {
+  show('screen-breakdown');
+
+  const labels = ['A','B','C','D','E'];
+  const total  = timePerQ.reduce((s, t) => s + t, 0);
+  const avg    = QUESTIONS.length ? Math.round(total / QUESTIONS.length) : 0;
+  const maxT   = Math.max(...timePerQ);
+  const slowestIdx = timePerQ.indexOf(maxT);
+
+  // Summary stats
+  document.getElementById('breakdown-stats').innerHTML = `
+    <div class="bstat"><div class="bstat-val">${fmtTime(total)}</div><div class="bstat-lbl">Total time</div></div>
+    <div class="bstat"><div class="bstat-val">${fmtTime(avg)}</div><div class="bstat-lbl">Avg per question</div></div>
+    <div class="bstat"><div class="bstat-val">Q${slowestIdx + 1}</div><div class="bstat-lbl">Slowest question</div></div>
+  `;
+
+  // Question rows
+  const list = document.getElementById('breakdown-list');
+  list.innerHTML = '';
+
+  QUESTIONS.forEach((q, i) => {
+    const userAns   = answers[i];
+    const correct   = userAns === q.correct;
+    const noAns     = userAns === NO_ANSWER_IDX;
+    const dotCls    = correct ? 'correct' : noAns ? 'no-ans' : 'wrong';
+    const timeStr   = timePerQ[i] > 0 ? fmtTime(timePerQ[i]) : '—';
+    // Truncate question text to ~60 chars for preview
+    const preview   = q.q.replace(/\n/g, ' ').substring(0, 72) + (q.q.length > 72 ? '…' : '');
+
+    const row = document.createElement('div');
+    row.className = 'bd-row';
+    row.id = 'bdrow-' + i;
+
+    // Build answer options — show all 4, highlight correct + user's choice
+    const map = shuffleMaps[i] || [0,1,2,3];
+    const optsHtml = map.map((origIdx, displayPos) => {
+      const isCorrect = origIdx === q.correct;
+      const isChosen  = origIdx === userAns;
+      let cls = 'bd-opt neutral';
+      let tag = '';
+      if (isCorrect && isChosen) {
+        cls = 'bd-opt correct';
+        tag = '<span class="bd-opt-tag">Correct</span>';
+      } else if (isCorrect) {
+        cls = 'bd-opt correct';
+        tag = '<span class="bd-opt-tag">Correct answer</span>';
+      } else if (isChosen) {
+        cls = 'bd-opt wrong';
+        tag = '<span class="bd-opt-tag">Your answer</span>';
+      }
+      return `<div class="${cls}"><span class="opt-letter">${labels[displayPos]}</span>${q.opts[origIdx]}${tag}</div>`;
+    }).join('');
+
+    // No Answer row if chosen
+    const noAnsHtml = noAns
+      ? `<div class="bd-opt wrong"><span class="opt-letter">E</span>No Answer<span class="bd-opt-tag">Your answer</span></div>`
+      : '';
+
+    row.innerHTML = `
+      <div class="bd-summary" onclick="toggleBreakdownRow(${i})">
+        <span class="bd-qnum">Q${i + 1}</span>
+        <span class="bd-preview">${preview}</span>
+        <span class="bd-time">${timeStr}</span>
+        <span class="bd-dot ${dotCls}"></span>
+        <svg class="bd-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="bd-detail">
+        <div class="bd-qtext">${q.q}</div>
+        <div class="bd-opts">${optsHtml}${noAnsHtml}</div>
+      </div>`;
+
+    list.appendChild(row);
+  });
+}
+
+function toggleBreakdownRow(i) {
+  const row = document.getElementById('bdrow-' + i);
+  if (row) row.classList.toggle('open');
+}
+
 </script>
+<!-- CLEAR HISTORY MODAL -->
+<div class="modal-overlay" id="clear-modal" onclick="if(event.target===this) closeClearModal()">
+  <div class="modal-box">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <div class="modal-title">Enter Password</div>
+    <div class="modal-subtitle">This action will permanently delete all attempt history on this device.</div>
+    <input type="password" id="clear-pw-input" class="modal-input" placeholder="••••••••"
+      onkeydown="if(event.key==='Enter') confirmClearHistory()">
+    <div class="modal-error" id="clear-pw-error">Incorrect password. Try again.</div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeClearModal()">Cancel</button>
+      <button class="btn-danger" onclick="confirmClearHistory()">Clear</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
