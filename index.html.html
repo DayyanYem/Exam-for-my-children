@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Money Market Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.15);
+    --navy: #0D1321;
+    --navy-mid: #1A2438;
+    --navy-surface: #212E47;
+    --navy-card: #263352;
+    --text: #EEF0F5;
+    --text-muted: #8A97B4;
+    --text-dim: #4E5E7A;
+    --correct: #3DBE7A;
+    --wrong: #E05555;
+    --no-ans: #6B7FA8;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px;
+    background-image:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(201,168,76,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 90%, rgba(26,36,56,0.8) 0%, transparent 70%);
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 980px;
+  }
+
+  /* ── HEADER BAR ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 36px; height: 36px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .brand-name { font-size: 13px; font-weight: 500; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .tag {
+    font-size: 11px; font-weight: 500;
+    color: var(--gold);
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── START SCREEN ── */
+  .start-hero { text-align: center; padding: 20px 0 36px; }
+  .start-hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .start-hero h1 em { font-style: italic; color: var(--gold); }
+  .start-hero p {
+    font-size: 15px; color: var(--text-muted);
+    max-width: 420px; margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+  .meta-pills {
+    display: flex; gap: 10px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 40px;
+  }
+  .pill {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 13px; font-weight: 500; color: var(--text-muted);
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 7px 14px; border-radius: 30px;
+  }
+  .pill svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; }
+  .pill-pass { color: var(--correct); border-color: rgba(61,190,122,0.25); background: rgba(61,190,122,0.08); }
+  .pill-pass svg { stroke: var(--correct); }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600;
+    padding: 14px 36px;
+    border: none; border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary svg { width: 16px; height: 16px; stroke: var(--navy); fill: none; stroke-width: 2.5; stroke-linecap: round; }
+
+  /* ── QUIZ SCREEN ── */
+  .quiz-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .progress-wrap { flex: 1; margin-right: 20px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; font-weight: 500; color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 4px; background: var(--navy-surface);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* Timer */
+  .timer-display {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums;
+    color: var(--text);
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.09);
+    padding: 8px 14px; border-radius: 30px;
+    flex-shrink: 0; transition: color 0.3s, border-color 0.3s;
+    letter-spacing: 0.04em;
+  }
+  .timer-display svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; flex-shrink: 0; transition: stroke 0.3s; }
+  .timer-display.warn { color: var(--wrong); border-color: rgba(224,85,85,0.35); }
+  .timer-display.warn svg { stroke: var(--wrong); }
+  .timer-max { font-size: 12px; font-weight: 400; color: var(--text-dim); letter-spacing: 0; }
+
+  /* Question card */
+  .q-card {
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 16px;
+    animation: slideIn 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .q-num { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .q-text { font-family: 'DM Serif Display', serif; font-size: 1.25rem; line-height: 1.45; color: var(--text); }
+
+  /* Options */
+  .options { display: grid; gap: 10px; }
+  .opt {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--navy-card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    font-size: 14px; font-weight: 400; color: var(--text); text-align: left;
+    width: 100%;
+  }
+  .opt:hover:not(:disabled) {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(201,168,76,0.3);
+    transform: translateX(3px);
+  }
+  .opt:disabled { cursor: default; transform: none; }
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--text-muted);
+    flex-shrink: 0;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+  }
+  .opt.selected {
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.45);
+  }
+  .opt.selected .opt-letter { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .opt.correct { background: rgba(61,190,122,0.12); border-color: rgba(61,190,122,0.4); }
+  .opt.correct .opt-letter { background: var(--correct); border-color: var(--correct); color: #fff; }
+  .opt.wrong   { background: rgba(224,85,85,0.1);   border-color: rgba(224,85,85,0.35); }
+  .opt.wrong   .opt-letter { background: var(--wrong);   border-color: var(--wrong);   color: #fff; }
+
+  /* No Answer option — muted/neutral style */
+  .opt.no-answer-opt {
+    border-style: dashed;
+    border-color: rgba(107,127,168,0.3);
+    color: var(--text-muted);
+  }
+  .opt.no-answer-opt .opt-letter {
+    background: rgba(107,127,168,0.12);
+    border-color: rgba(107,127,168,0.25);
+    color: var(--no-ans);
+  }
+  .opt.no-answer-opt:hover:not(:disabled) {
+    background: rgba(107,127,168,0.08);
+    border-color: rgba(107,127,168,0.45);
+  }
+  .opt.no-answer-opt.selected {
+    background: rgba(107,127,168,0.1);
+    border-color: rgba(107,127,168,0.45);
+  }
+  .opt.no-answer-opt.selected .opt-letter {
+    background: var(--no-ans);
+    border-color: var(--no-ans);
+    color: #fff;
+  }
+
+  .next-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+
+  /* ── RESULTS SCREEN ── */
+  .results-hero { text-align: center; padding: 10px 0 32px; }
+  .score-ring { position: relative; width: 140px; height: 140px; margin: 0 auto 28px; }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring-text {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .score-big { font-family: 'DM Serif Display', serif; font-size: 2.5rem; color: var(--text); }
+  .score-sub { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+  .verdict {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 8px 20px; border-radius: 30px; margin-bottom: 16px;
+  }
+  .verdict.pass { background: rgba(61,190,122,0.15); color: var(--correct); border: 1px solid rgba(61,190,122,0.35); }
+  .verdict.fail { background: rgba(224,85,85,0.12);  color: var(--wrong);   border: 1px solid rgba(224,85,85,0.3); }
+  .verdict svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .results-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem; margin-bottom: 10px;
+  }
+  .results-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; }
+
+  .result-row {
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    display: flex; align-items: flex-start; gap: 14px;
+    text-align: left;
+  }
+  .r-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .r-icon.c { background: rgba(61,190,122,0.15); color: var(--correct); }
+  .r-icon.w { background: rgba(224,85,85,0.12);  color: var(--wrong); }
+  .r-icon svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .r-q { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .r-ans { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+  .results-actions { display: flex; justify-content: center; gap: 12px; margin-top: 32px; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    padding: 12px 24px;
+    border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius);
+    cursor: pointer;
+    transition: color var(--transition), border-color var(--transition);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.25); }
+  .btn-ghost svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+  /* ── QUIZ LAYOUT (sidebar + main) ── */
+  .quiz-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  /* ── LEFT SIDEBAR ── */
+  .q-sidebar {
+    width: 168px;
+    flex-shrink: 0;
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 16px;
+    position: sticky;
+    top: 24px;
+  }
+  .sidebar-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  /* Bubble grid — 4 columns, fills top-to-bottom then left-to-right */
+  .bubble-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(13, 1fr);
+    grid-auto-flow: column;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  .bubble {
+    width: 100%; aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    font-size: 10px; font-weight: 600;
+    background: var(--navy-card);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
+  }
+  .bubble:hover { transform: scale(1.1); border-color: rgba(201,168,76,0.3); color: var(--text-muted); }
+  .bubble.answered { background: rgba(201,168,76,0.18); border-color: rgba(201,168,76,0.4); color: var(--gold); }
+  .bubble.current  { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+  /* Legend */
+  .bubble-legend { display: flex; flex-direction: column; gap: 5px; margin-top: 14px; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 10px; color: var(--text-dim); }
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    background: var(--navy-card); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .legend-dot.answered { background: rgba(201,168,76,0.18); border-color: rgba(201,168,76,0.4); }
+  .legend-dot.current  { background: var(--gold); border-color: var(--gold); }
+
+  .sidebar-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 14px 0; }
+
+  /* Go-to widget */
+  .goto-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
+  .goto-row { display: flex; gap: 5px; }
+  .goto-input {
+    flex: 1; min-width: 0;
+    background: var(--navy-card);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 7px 8px;
+    text-align: center;
+    outline: none;
+    transition: border-color var(--transition);
+    -moz-appearance: textfield;
+  }
+  .goto-input::-webkit-outer-spin-button,
+  .goto-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .goto-input:focus { border-color: rgba(201,168,76,0.5); }
+  .goto-btn {
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius-sm);
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 600;
+    padding: 7px 10px;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+    white-space: nowrap;
+  }
+  .goto-btn:hover { background: rgba(201,168,76,0.25); border-color: rgba(201,168,76,0.5); }
+
+  /* Q-MAIN fills remaining space */
+  .q-main { flex: 1; min-width: 0; }
+
+  /* divider */
+  .divider { height: 1px; background: rgba(255,255,255,0.06); margin: 24px 0; }
+
+  /* ── CONFIRMATION SCREEN ── */
+  .confirm-wrap {
+    max-width: 520px;
+    margin: 60px auto 0;
+    text-align: center;
+  }
+  .confirm-icon {
+    width: 72px; height: 72px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+  }
+  .confirm-icon svg { width: 32px; height: 32px; stroke: var(--gold); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .confirm-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .confirm-subtitle {
+    font-size: 15px; color: var(--text-muted);
+    line-height: 1.7; margin-bottom: 16px;
+  }
+  .confirm-stats {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap; margin-bottom: 40px;
+  }
+  .cstat {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500;
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 8px 16px; border-radius: 30px;
+    color: var(--text-muted);
+  }
+  .cstat-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .cstat-dot.answered { background: var(--gold); }
+  .cstat-dot.no-ans   { background: var(--no-ans); }
+  .confirm-actions {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  }
+
+  /* ── TAB SWITCH TOAST ── */
+  .tab-toast {
+    position: fixed;
+    top: 20px; left: 50%; transform: translateX(-50%) translateY(-120px);
+    background: #1a0f0f;
+    border: 1px solid rgba(224,85,85,0.5);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    z-index: 9999;
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+    min-width: 300px; max-width: 420px;
+    pointer-events: none;
+  }
+  .tab-toast.visible { transform: translateX(-50%) translateY(0); }
+  .tab-toast-icon {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: rgba(224,85,85,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tab-toast-icon svg { width: 16px; height: 16px; stroke: var(--wrong); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .tab-toast-body { flex: 1; }
+  .tab-toast-title { font-size: 13px; font-weight: 600; color: var(--wrong); margin-bottom: 2px; }
+  .tab-toast-msg   { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+  .tab-toast-count {
+    font-size: 11px; font-weight: 700;
+    background: rgba(224,85,85,0.15); color: var(--wrong);
+    border: 1px solid rgba(224,85,85,0.3);
+    padding: 3px 9px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* Tab switch result row */
+  .tab-result-row {
+    border-radius: var(--radius); padding: 14px 18px;
+    display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+  }
+  .tab-result-row.flagged { background: rgba(224,85,85,0.07); border: 1px solid rgba(224,85,85,0.2); }
+  .tab-result-row.clean   { background: rgba(61,190,122,0.07); border: 1px solid rgba(61,190,122,0.2); }
+  .tab-result-icon {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tab-result-icon svg { width: 18px; height: 18px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tab-result-row.flagged .tab-result-icon { background: rgba(224,85,85,0.12); }
+  .tab-result-row.flagged .tab-result-icon svg { stroke: var(--wrong); }
+  .tab-result-row.clean   .tab-result-icon { background: rgba(61,190,122,0.12); }
+  .tab-result-row.clean   .tab-result-icon svg { stroke: var(--correct); }
+  .tab-result-label { font-size: 12px; color: var(--text-muted); }
+  .tab-result-val   { font-size: 14px; font-weight: 600; margin-top: 2px; }
+  .tab-result-row.flagged .tab-result-val { color: var(--wrong); }
+  .tab-result-row.clean   .tab-result-val { color: var(--correct); }
+
+  /* ── REVIEW SCREEN ── */
+  .review-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .review-counter {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--wrong);
+    background: rgba(224,85,85,0.1);
+    border: 1px solid rgba(224,85,85,0.25);
+    padding: 5px 14px; border-radius: 20px;
+  }
+  .review-card {
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 28px; margin-bottom: 16px;
+  }
+  .review-qnum { font-size: 11px; font-weight: 600; color: var(--wrong); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .review-qtext { font-family: 'DM Serif Display', serif; font-size: 1.25rem; line-height: 1.45; color: var(--text); }
+
+  /* Review options — same base as .opt but non-interactive */
+  .review-opt {
+    display: flex; align-items: center; gap: 14px;
+    border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px;
+    font-size: 14px; font-weight: 400; text-align: left; width: 100%;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: var(--navy-card); color: var(--text-muted);
+    cursor: default;
+  }
+  .review-opt .opt-letter {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--text-muted); flex-shrink: 0;
+  }
+  /* Correct answer */
+  .review-opt.is-correct {
+    background: rgba(61,190,122,0.1); border-color: rgba(61,190,122,0.4); color: var(--text);
+  }
+  .review-opt.is-correct .opt-letter { background: var(--correct); border-color: var(--correct); color: #fff; }
+  /* User's wrong answer */
+  .review-opt.is-wrong {
+    background: rgba(224,85,85,0.08); border-color: rgba(224,85,85,0.35); color: var(--text);
+  }
+  .review-opt.is-wrong .opt-letter { background: var(--wrong); border-color: var(--wrong); color: #fff; }
+  /* Labels on the right */
+  .review-opt-tag {
+    margin-left: auto; flex-shrink: 0;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 20px;
+  }
+  .is-correct .review-opt-tag { background: rgba(61,190,122,0.15); color: var(--correct); border: 1px solid rgba(61,190,122,0.3); }
+  .is-wrong   .review-opt-tag { background: rgba(224,85,85,0.12);  color: var(--wrong);   border: 1px solid rgba(224,85,85,0.25); }
+
+  .review-nav {
+    display: flex; align-items: center; justify-content: space-between; margin-top: 24px;
+  }
+  .review-dots { display: flex; gap: 6px; }
+  .review-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--navy-surface); border: 1px solid rgba(255,255,255,0.15);
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .review-dot.active { background: var(--wrong); border-color: var(--wrong); }
+</style>
+</head>
+<body>
+
+<!-- TAB SWITCH TOAST -->
+<div class="tab-toast" id="tab-toast">
+  <div class="tab-toast-icon">
+    <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+  </div>
+  <div class="tab-toast-body">
+    <div class="tab-toast-title">Tab switch detected</div>
+    <div class="tab-toast-msg">Leaving the exam tab has been recorded.</div>
+  </div>
+  <div class="tab-toast-count" id="tab-toast-count">1 switch</div>
+</div>
+
+<div class="shell">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      </div>
+      <span class="brand-name">Exam</span>
+    </div>
+    <div class="tag">Money Market</div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div id="screen-start" class="screen active">
+    <div class="start-hero">
+      <h1><em>Money Market</em><br>Exam</h1>
+      <p>Made by Dayyan for his children</p>
+      <div class="meta-pills">
+        <div class="pill">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          60 min limit
+        </div>
+        <div class="pill">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          50 questions
+        </div>
+        <div class="pill pill-pass">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Pass mark: 85%
+        </div>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">
+        Start
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-layout">
+
+      <!-- LEFT SIDEBAR -->
+      <div class="q-sidebar">
+        <div class="sidebar-label">Questions</div>
+        <div class="bubble-grid" id="bubble-grid"></div>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="goto-label">Jump to</div>
+        <div class="goto-row">
+          <input type="number" id="goto-input" class="goto-input" min="1" max="50" placeholder="No."
+            onkeydown="if(event.key==='Enter') goToQuestion()">
+          <button class="goto-btn" onclick="goToQuestion()">Go</button>
+        </div>
+
+        <div class="bubble-legend">
+          <div class="legend-item"><span class="legend-dot"></span>No Answer</div>
+          <div class="legend-item"><span class="legend-dot answered"></span>Answered</div>
+          <div class="legend-item"><span class="legend-dot current"></span>Current</div>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="q-main">
+        <div class="quiz-header">
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span id="q-label">Question 1 of 50</span>
+              <span id="q-of">50 questions</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:2%"></div></div>
+          </div>
+          <div class="timer-display" id="timer-display">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span id="timer-text">00:00</span>
+            <span class="timer-max">/ 60:00</span>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-num" id="q-num">Question 1</div>
+          <div class="q-text" id="q-text"></div>
+        </div>
+
+        <div class="options" id="options-grid"></div>
+
+        <div class="next-row" id="next-row">
+          <button class="btn-ghost" id="back-btn" onclick="prevQuestion()">
+            <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            Back
+          </button>
+          <button class="btn-primary" onclick="nextQuestion()">
+            <span id="next-label">Submit</span>
+            <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONFIRMATION SCREEN -->
+  <div id="screen-confirm" class="screen">
+    <div class="confirm-wrap">
+      <div class="confirm-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div class="confirm-title">Ready to submit?</div>
+      <div class="confirm-subtitle">
+        Take a moment to review your answers before seeing your result.<br>You can still go back and change any response.
+      </div>
+      <div class="confirm-stats" id="confirm-stats"></div>
+      <div class="confirm-actions">
+        <button class="btn-ghost" onclick="goBackToQuiz()">
+          <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Review answers
+        </button>
+        <button class="btn-primary" onclick="showResults()">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>See my result</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="screen-results" class="screen">
+    <div class="results-hero">
+      <div class="score-ring">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle fill="none" stroke="var(--navy-surface)" stroke-width="8" cx="70" cy="70" r="58"/>
+          <circle id="score-arc" fill="none" stroke="var(--gold)" stroke-width="8"
+            stroke-linecap="round" cx="70" cy="70" r="58"
+            stroke-dasharray="364.4" stroke-dashoffset="364.4"/>
+        </svg>
+        <div class="score-ring-text">
+          <div class="score-big" id="score-big">0/50</div>
+          <div class="score-sub" id="score-pct">0%</div>
+        </div>
+      </div>
+      <div id="verdict-badge" class="verdict pass" style="display:none"></div>
+      <div class="results-title" id="results-title">Well done!</div>
+      <div class="results-subtitle" id="results-subtitle">Here's how you did on each question.</div>
+    </div>
+
+    <div class="divider"></div>
+    <div id="tab-switch-result"></div>
+    <div id="results-list"></div>
+
+    <div class="results-actions">
+      <button class="btn-ghost" onclick="startQuiz()">
+        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Retry
+      </button>
+      <button class="btn-ghost" id="review-btn" onclick="startReview()">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Review failed
+      </button>
+      <button class="btn-primary" onclick="goHome()">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- REVIEW SCREEN -->
+  <div id="screen-review" class="screen">
+    <div class="review-header">
+      <button class="btn-ghost" onclick="show('screen-results')">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to results
+      </button>
+      <div class="review-counter" id="review-counter">1 / 1 failed</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-qnum" id="review-qnum">Question 1</div>
+      <div class="review-qtext" id="review-qtext"></div>
+    </div>
+
+    <div class="options" id="review-options"></div>
+
+    <div class="review-nav">
+      <button class="btn-ghost" id="review-prev" onclick="reviewPrev()">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Previous
+      </button>
+      <div class="review-dots" id="review-dots"></div>
+      <button class="btn-ghost" id="review-next" onclick="reviewNext()">
+        Next
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "A South African investor buys a US dollar-denominated negotiable certificate of
+deposit (NCD) at 12.5% with a face value of 1,000,000 and a maturity of 182 days.
+The maturity value is:
+a) 1,062,328.77
+b) 1,063,194.44
+c) 1,062,238.77
+d) 1,063,914.44?",
+    opts: ["1,062,328.77", "1,063,194.44", "1,062,238.77", "1,063,914.44"],
+    correct: 3,
+    feedback: ""
+  },
+  {
+    q: "Question 2: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 3: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 4: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 5: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 6: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 7: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 8: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 9: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 10: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 11: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 12: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 13: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 14: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 15: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 16: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 17: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 18: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 19: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 20: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 21: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 22: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 23: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 24: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 25: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 26: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 27: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 28: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 29: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 30: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 31: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 32: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 33: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 34: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 35: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 36: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 37: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 38: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 39: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 40: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 41: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 42: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 43: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 44: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 45: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 46: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 47: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 48: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 49: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  },
+  {
+    q: "Question 50: Write your question here?",
+    opts: ["Option A", "Option B", "Option C", "Option D"],
+    correct: 0,
+    feedback: ""
+  }
+];
+
+// Index 4 = "No Answer" — the default selection for every question
+const NO_ANSWER_IDX = 4;
+
+const MAX_SECONDS = 3600;
+let current = 0, timer = null, elapsed = 0;
+// All questions start with "No Answer" (index 4) selected by default
+let answers = new Array(QUESTIONS.length).fill(NO_ANSWER_IDX);
+const SCORE_CIRC = 364.4;
+
+// ── TAB SWITCH DETECTION ──
+let tabSwitchCount = 0;
+let toastTimer = null;
+let trackingActive = false; // only track during an active quiz
+
+document.addEventListener('visibilitychange', () => {
+  if (!trackingActive) return;
+  if (document.hidden) {
+    // User left the tab
+    tabSwitchCount++;
+  } else {
+    // User returned — show toast
+    const countEl = document.getElementById('tab-toast-count');
+    countEl.textContent = tabSwitchCount === 1 ? '1 switch' : `${tabSwitchCount} switches`;
+    const toast = document.getElementById('tab-toast');
+    toast.classList.add('visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('visible'), 4000);
+  }
+});
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goHome() { clearInterval(timer); show('screen-start'); }
+
+function startQuiz() {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(NO_ANSWER_IDX);
+  elapsed = 0;
+  tabSwitchCount = 0;
+  trackingActive = true;
+  show('screen-quiz');
+  buildBubbles();
+  startTimer();
+  renderQuestion();
+}
+
+function buildBubbles() {
+  const grid = document.getElementById('bubble-grid');
+  grid.innerHTML = '';
+  QUESTIONS.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.textContent = i + 1;
+    b.className = 'bubble';
+    b.onclick = () => { current = i; renderQuestion(); };
+    b.id = `bubble-${i}`;
+    grid.appendChild(b);
+  });
+}
+
+function updateBubbles() {
+  QUESTIONS.forEach((_, i) => {
+    const b = document.getElementById(`bubble-${i}`);
+    if (!b) return;
+    // "answered" only when the user explicitly picked A–D (not No Answer)
+    const hasRealAnswer = answers[i] !== NO_ANSWER_IDX;
+    b.className = 'bubble' +
+      (i === current      ? ' current'  :
+       hasRealAnswer      ? ' answered' : '');
+  });
+}
+
+function startTimer() {
+  clearInterval(timer);
+  updateTimer();
+  timer = setInterval(() => {
+    elapsed++;
+    updateTimer();
+    if (elapsed >= MAX_SECONDS) { clearInterval(timer); showResults(); }
+  }, 1000);
+}
+
+function updateTimer() {
+  const m = Math.floor(elapsed / 60);
+  const s = elapsed % 60;
+  document.getElementById('timer-text').textContent =
+    String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  const display = document.getElementById('timer-display');
+  display.classList.toggle('warn', elapsed >= MAX_SECONDS - 300);
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  document.getElementById('q-label').textContent = `Question ${current+1} of ${QUESTIONS.length}`;
+  document.getElementById('q-num').textContent = `Question ${current+1}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('progress-fill').style.width = `${((current+1)/QUESTIONS.length)*100}%`;
+
+  const labels = ['A','B','C','D','E'];
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+
+  // Render A–D options from question data
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt' + (answers[current] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="opt-letter">${labels[i]}</span>${opt}`;
+    btn.onclick = () => selectOption(i);
+    grid.appendChild(btn);
+  });
+
+  // Render the 5th option: "No Answer" — always present, selected by default
+  const noAnsBtn = document.createElement('button');
+  noAnsBtn.className = 'opt no-answer-opt' + (answers[current] === NO_ANSWER_IDX ? ' selected' : '');
+  noAnsBtn.innerHTML = `<span class="opt-letter">E</span>No Answer`;
+  noAnsBtn.onclick = () => selectOption(NO_ANSWER_IDX);
+  grid.appendChild(noAnsBtn);
+
+  document.getElementById('next-label').textContent = 'Submit';
+  // Hide Back on first question
+  document.getElementById('back-btn').style.visibility = current === 0 ? 'hidden' : 'visible';
+
+  updateBubbles();
+}
+
+function selectOption(idx) {
+  answers[current] = idx;
+  const allOpts = document.querySelectorAll('.opt');
+  allOpts.forEach((btn, i) => {
+    btn.classList.toggle('selected', i === idx);
+  });
+  updateBubbles();
+}
+
+function prevQuestion() {
+  if (current === 0) return;
+  current--;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (current === QUESTIONS.length - 1) {
+    showConfirm();
+    return;
+  }
+  current++;
+  renderQuestion();
+}
+
+function showConfirm() {
+  clearInterval(timer);
+  // Tally answered vs no-answer
+  const answered  = answers.filter(a => a !== NO_ANSWER_IDX).length;
+  const noAnsCount = answers.filter(a => a === NO_ANSWER_IDX).length;
+  const statsEl = document.getElementById('confirm-stats');
+  statsEl.innerHTML = `
+    <div class="cstat"><span class="cstat-dot answered"></span>${answered} of ${QUESTIONS.length} answered</div>
+    <div class="cstat"><span class="cstat-dot no-ans"></span>${noAnsCount} left as No Answer</div>
+  `;
+  show('screen-confirm');
+}
+
+function goBackToQuiz() {
+  // Resume timer from where it left off
+  startTimer();
+  show('screen-quiz');
+  renderQuestion();
+}
+
+// ── REVIEW MODE ──
+let reviewQueue = [];   // indices of failed questions
+let reviewIdx   = 0;   // current position in reviewQueue
+
+function startReview() {
+  // Build queue of failed questions (wrong answer OR no answer)
+  reviewQueue = QUESTIONS
+    .map((q, i) => i)
+    .filter(i => answers[i] !== QUESTIONS[i].correct);
+
+  if (reviewQueue.length === 0) return; // shouldn't happen but guard anyway
+  reviewIdx = 0;
+  buildReviewDots();
+  renderReview();
+  show('screen-review');
+}
+
+function buildReviewDots() {
+  const dots = document.getElementById('review-dots');
+  // Cap dots at 20 to avoid overflow on many failures
+  if (reviewQueue.length <= 20) {
+    dots.innerHTML = reviewQueue.map((_, i) =>
+      `<div class="review-dot${i === 0 ? ' active' : ''}" id="rdot-${i}"></div>`
+    ).join('');
+  } else {
+    dots.innerHTML = '';
+  }
+}
+
+function updateReviewDots() {
+  reviewQueue.forEach((_, i) => {
+    const d = document.getElementById(`rdot-${i}`);
+    if (d) d.className = 'review-dot' + (i === reviewIdx ? ' active' : '');
+  });
+}
+
+function renderReview() {
+  const qi      = reviewQueue[reviewIdx];
+  const q       = QUESTIONS[qi];
+  const userAns = answers[qi];
+  const labels  = ['A','B','C','D','E'];
+
+  document.getElementById('review-qnum').textContent  = `Question ${qi + 1}`;
+  document.getElementById('review-qtext').textContent = q.q;
+  document.getElementById('review-counter').textContent =
+    `${reviewIdx + 1} / ${reviewQueue.length} failed`;
+
+  // Build options (A–D + No Answer)
+  const allOpts = [...q.opts, 'No Answer'];
+  const container = document.getElementById('review-options');
+  container.innerHTML = '';
+
+  allOpts.forEach((label, i) => {
+    const isNoAns   = i === NO_ANSWER_IDX;
+    const isCorrect = i === q.correct;
+    const isChosen  = i === userAns;
+
+    // Skip neutral options (not the correct one, not what the user chose)
+    if (!isCorrect && !isChosen) return;
+
+    const div = document.createElement('div');
+    let cls = 'review-opt';
+    let tag = '';
+
+    if (isCorrect && isChosen) {
+      // Shouldn't appear in review (they got it right) but guard anyway
+      cls += ' is-correct';
+      tag = '<span class="review-opt-tag">Correct</span>';
+    } else if (isCorrect) {
+      cls += ' is-correct';
+      tag = '<span class="review-opt-tag">Correct answer</span>';
+    } else if (isChosen) {
+      cls += ' is-wrong';
+      tag = '<span class="review-opt-tag">Your answer</span>';
+    }
+
+    if (isNoAns) cls += ' no-answer-opt';
+
+    div.className = cls;
+    div.innerHTML = `<span class="opt-letter">${labels[i]}</span>${label}${tag}`;
+    container.appendChild(div);
+  });
+
+  // Prev / Next button visibility
+  document.getElementById('review-prev').style.visibility = reviewIdx === 0 ? 'hidden' : 'visible';
+  document.getElementById('review-next').style.visibility = reviewIdx === reviewQueue.length - 1 ? 'hidden' : 'visible';
+
+  updateReviewDots();
+}
+
+function reviewPrev() {
+  if (reviewIdx > 0) { reviewIdx--; renderReview(); }
+}
+function reviewNext() {
+  if (reviewIdx < reviewQueue.length - 1) { reviewIdx++; renderReview(); }
+}
+
+function goToQuestion() {
+  const input = document.getElementById('goto-input');
+  const n = parseInt(input.value, 10);
+  if (!n || n < 1 || n > QUESTIONS.length) {
+    input.style.borderColor = 'rgba(224,85,85,0.6)';
+    setTimeout(() => input.style.borderColor = '', 800);
+    return;
+  }
+  input.value = '';
+  current = n - 1;
+  renderQuestion();
+}
+
+function showResults() {
+  clearInterval(timer);
+  trackingActive = false;
+  document.getElementById('tab-toast').classList.remove('visible');
+  show('screen-results');
+
+  // Show/hide review button depending on whether there are failures
+  const reviewBtn = document.getElementById('review-btn');
+  const failCount = answers.filter((a, i) => a !== QUESTIONS[i].correct).length;
+  reviewBtn.style.display = failCount > 0 ? 'inline-flex' : 'none';
+  const tabEl = document.getElementById('tab-switch-result');
+  if (tabSwitchCount === 0) {
+    tabEl.innerHTML = `
+      <div class="tab-result-row clean">
+        <div class="tab-result-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div>
+          <div class="tab-result-label">Tab switch detection</div>
+          <div class="tab-result-val">No tab switches — clean attempt</div>
+        </div>
+      </div>`;
+  } else {
+    tabEl.innerHTML = `
+      <div class="tab-result-row flagged">
+        <div class="tab-result-icon"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div>
+          <div class="tab-result-label">Tab switch detection</div>
+          <div class="tab-result-val">${tabSwitchCount} tab switch${tabSwitchCount > 1 ? 'es' : ''} recorded during this exam</div>
+        </div>
+      </div>`;
+  }
+
+  // "No Answer" counts as wrong (same as any incorrect answer)
+  const score = answers.filter((a, i) => a === QUESTIONS[i].correct).length;
+  const pct = Math.round((score / QUESTIONS.length) * 100);
+
+  document.getElementById('score-big').textContent = `${score}/${QUESTIONS.length}`;
+  document.getElementById('score-pct').textContent = `${pct}%`;
+
+  const PASS_MARK = 0.85;
+  const passed = (score / QUESTIONS.length) >= PASS_MARK;
+
+  const badge = document.getElementById('verdict-badge');
+  badge.style.display = 'inline-flex';
+  badge.className = 'verdict ' + (passed ? 'pass' : 'fail');
+  badge.innerHTML = passed
+    ? `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> PASSED`
+    : `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> FAILED`;
+
+  document.getElementById('results-title').textContent = passed ? 'Well done!' : 'Better luck next time.';
+  document.getElementById('results-subtitle').textContent = passed
+    ? `You scored ${pct}% — above the 85% pass mark.`
+    : `You scored ${pct}% — the pass mark is 85%. Give it another try.`;
+
+  setTimeout(() => {
+    const arc = document.getElementById('score-arc');
+    arc.style.transition = 'stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1)';
+    arc.style.strokeDashoffset = SCORE_CIRC - (score / QUESTIONS.length) * SCORE_CIRC;
+    arc.style.stroke = pct >= 80 ? 'var(--correct)' : pct >= 50 ? 'var(--gold)' : 'var(--wrong)';
+  }, 100);
+
+  const list = document.getElementById('results-list');
+  list.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const wasCorrect  = answers[i] === q.correct;
+    const choseNoAns  = answers[i] === NO_ANSWER_IDX;
+    const div = document.createElement('div');
+    div.className = 'result-row';
+
+    let yourAnswerText = '';
+    if (choseNoAns) {
+      yourAnswerText = `<span style="color:var(--no-ans)">No Answer</span> — `;
+    } else if (!wasCorrect) {
+      yourAnswerText = `Your answer: ${q.opts[answers[i]]} — `;
+    }
+
+    div.innerHTML = `
+      <div class="r-icon ${wasCorrect ? 'c' : 'w'}">
+        <svg viewBox="0 0 24 24">${wasCorrect
+          ? '<polyline points="20 6 9 17 4 12"/>'
+          : '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'}</svg>
+      </div>
+      <div>
+        <div class="r-q">${q.q}</div>
+        <div class="r-ans">
+          ${yourAnswerText}Correct: <strong>${q.opts[q.correct]}</strong>
+        </div>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
