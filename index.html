@@ -180,7 +180,7 @@
     to   { opacity: 1; transform: translateY(0); }
   }
   .q-num { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
-  .q-text { font-family: 'DM Serif Display', serif; font-size: 1.25rem; line-height: 1.45; color: var(--text); }
+  .q-text { font-family: 'DM Serif Display', serif; font-size: 1.25rem; line-height: 1.45; color: var(--text); white-space: pre-line; }
 
   /* Options */
   .options { display: grid; gap: 10px; }
@@ -730,12 +730,11 @@
       </div>
       <div id="verdict-badge" class="verdict pass" style="display:none"></div>
       <div class="results-title" id="results-title">Well done!</div>
-      <div class="results-subtitle" id="results-subtitle">Here's how you did on each question.</div>
+      <div class="results-subtitle" id="results-subtitle"></div>
     </div>
 
     <div class="divider"></div>
     <div id="tab-switch-result"></div>
-    <div id="results-list"></div>
 
     <div class="results-actions">
       <button class="btn-ghost" onclick="startQuiz()">
@@ -788,307 +787,306 @@
 <script>
 const QUESTIONS = [
   {
-    q: "A South African investor buys a US dollar-denominated negotiable certificate of
-deposit (NCD) at 12.5% with a face value of 1,000,000 and a maturity of 182 days.
+    q: `Question 1: A South African investor buys a US dollar-denominated negotiable certificate of deposit (NCD) at 12.5% with a face value of 1,000,000 and a maturity of 182 days.
 The maturity value is:
 a) 1,062,328.77
 b) 1,063,194.44
 c) 1,062,238.77
-d) 1,063,914.44",
+d) 1,063,914.44?`,
     opts: ["1,062,328.77", "1,063,194.44", "1,062,238.77", "1,063,914.44"],
     correct: 3,
     feedback: ""
   },
   {
-    q: "Question 2: Write your question here?",
+    q: `Question 2: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 3: Write your question here?",
+    q: `Question 3: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 4: Write your question here?",
+    q: `Question 4: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 5: Write your question here?",
+    q: `Question 5: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 6: Write your question here?",
+    q: `Question 6: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 7: Write your question here?",
+    q: `Question 7: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 8: Write your question here?",
+    q: `Question 8: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 9: Write your question here?",
+    q: `Question 9: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 10: Write your question here?",
+    q: `Question 10: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 11: Write your question here?",
+    q: `Question 11: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 12: Write your question here?",
+    q: `Question 12: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 13: Write your question here?",
+    q: `Question 13: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 14: Write your question here?",
+    q: `Question 14: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 15: Write your question here?",
+    q: `Question 15: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 16: Write your question here?",
+    q: `Question 16: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 17: Write your question here?",
+    q: `Question 17: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 18: Write your question here?",
+    q: `Question 18: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 19: Write your question here?",
+    q: `Question 19: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 20: Write your question here?",
+    q: `Question 20: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 21: Write your question here?",
+    q: `Question 21: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 22: Write your question here?",
+    q: `Question 22: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 23: Write your question here?",
+    q: `Question 23: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 24: Write your question here?",
+    q: `Question 24: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 25: Write your question here?",
+    q: `Question 25: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 26: Write your question here?",
+    q: `Question 26: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 27: Write your question here?",
+    q: `Question 27: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 28: Write your question here?",
+    q: `Question 28: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 29: Write your question here?",
+    q: `Question 29: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 30: Write your question here?",
+    q: `Question 30: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 31: Write your question here?",
+    q: `Question 31: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 32: Write your question here?",
+    q: `Question 32: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 33: Write your question here?",
+    q: `Question 33: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 34: Write your question here?",
+    q: `Question 34: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 35: Write your question here?",
+    q: `Question 35: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 36: Write your question here?",
+    q: `Question 36: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 37: Write your question here?",
+    q: `Question 37: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 38: Write your question here?",
+    q: `Question 38: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 39: Write your question here?",
+    q: `Question 39: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 40: Write your question here?",
+    q: `Question 40: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 41: Write your question here?",
+    q: `Question 41: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 42: Write your question here?",
+    q: `Question 42: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 43: Write your question here?",
+    q: `Question 43: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 44: Write your question here?",
+    q: `Question 44: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 45: Write your question here?",
+    q: `Question 45: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 46: Write your question here?",
+    q: `Question 46: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 47: Write your question here?",
+    q: `Question 47: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 48: Write your question here?",
+    q: `Question 48: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 49: Write your question here?",
+    q: `Question 49: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
   },
   {
-    q: "Question 50: Write your question here?",
+    q: `Question 50: Write your question here?`,
     opts: ["Option A", "Option B", "Option C", "Option D"],
     correct: 0,
     feedback: ""
@@ -1436,35 +1434,6 @@ function showResults() {
     arc.style.stroke = pct >= 80 ? 'var(--correct)' : pct >= 50 ? 'var(--gold)' : 'var(--wrong)';
   }, 100);
 
-  const list = document.getElementById('results-list');
-  list.innerHTML = '';
-  QUESTIONS.forEach((q, i) => {
-    const wasCorrect  = answers[i] === q.correct;
-    const choseNoAns  = answers[i] === NO_ANSWER_IDX;
-    const div = document.createElement('div');
-    div.className = 'result-row';
-
-    let yourAnswerText = '';
-    if (choseNoAns) {
-      yourAnswerText = `<span style="color:var(--no-ans)">No Answer</span> — `;
-    } else if (!wasCorrect) {
-      yourAnswerText = `Your answer: ${q.opts[answers[i]]} — `;
-    }
-
-    div.innerHTML = `
-      <div class="r-icon ${wasCorrect ? 'c' : 'w'}">
-        <svg viewBox="0 0 24 24">${wasCorrect
-          ? '<polyline points="20 6 9 17 4 12"/>'
-          : '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'}</svg>
-      </div>
-      <div>
-        <div class="r-q">${q.q}</div>
-        <div class="r-ans">
-          ${yourAnswerText}Correct: <strong>${q.opts[q.correct]}</strong>
-        </div>
-      </div>`;
-    list.appendChild(div);
-  });
 }
 </script>
 </body>
