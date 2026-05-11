@@ -156,6 +156,7 @@
   .history-pct  { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; flex-shrink: 0; }
   .history-pct.pass { background: rgba(61,190,122,0.12); color: var(--correct); border: 1px solid rgba(61,190,122,0.25); }
   .history-pct.fail { background: rgba(224,85,85,0.1);  color: var(--wrong);   border: 1px solid rgba(224,85,85,0.2); }
+  .history-penalty  { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 20px; flex-shrink: 0; background: rgba(224,85,85,0.08); color: var(--wrong); border: 1px solid rgba(224,85,85,0.2); }
   .history-empty{ text-align: center; color: var(--text-dim); font-size: 13px; padding: 20px 0; }
   .history-tab-clean  { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; flex-shrink: 0; background: rgba(61,190,122,0.1); color: var(--correct); border: 1px solid rgba(61,190,122,0.2); }
   .history-tab-flagged{ font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; flex-shrink: 0; background: rgba(224,85,85,0.08); color: var(--wrong); border: 1px solid rgba(224,85,85,0.18); }
@@ -789,6 +790,150 @@
     transition: background var(--transition), border-color var(--transition);
   }
   .review-dot.active { background: var(--wrong); border-color: var(--wrong); }
+  /* ── LIGHT MODE THEME ── */
+  [data-theme="light"] {
+    --navy:         #F0F2F8;
+    --navy-mid:     #FFFFFF;
+    --navy-surface: #E4E8F2;
+    --navy-card:    #D8DDEE;
+    --text:         #1A2438;
+    --text-muted:   #4E5E7A;
+    --text-dim:     #8A97B4;
+  }
+  [data-theme="light"] body {
+    background-image:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 90%, rgba(200,210,235,0.6) 0%, transparent 70%);
+  }
+  [data-theme="light"] .modal-overlay { background: rgba(200,210,235,0.7); }
+
+  /* ── THEME TOGGLE BUTTON ── */
+  .theme-toggle {
+    width: 34px; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--navy-surface);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .theme-toggle { border-color: rgba(0,0,0,0.1); }
+  .theme-toggle:hover { background: var(--navy-card); }
+  .theme-toggle svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+  /* ── RESUME BANNER ── */
+  .resume-banner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+  .resume-banner-text { flex: 1; }
+  .resume-banner-title { font-size: 13px; font-weight: 600; color: var(--gold); margin-bottom: 3px; }
+  .resume-banner-sub   { font-size: 12px; color: var(--text-muted); }
+  .resume-banner-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .btn-resume {
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 600;
+    padding: 7px 14px; border-radius: var(--radius-sm); cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .btn-resume.primary {
+    background: var(--gold); color: var(--navy); border: none;
+  }
+  .btn-resume.primary:hover { background: var(--gold-light); }
+  .btn-resume.ghost {
+    background: transparent; color: var(--text-muted);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .btn-resume.ghost:hover { border-color: rgba(255,255,255,0.25); color: var(--text); }
+  [data-theme="light"] .btn-resume.ghost { border-color: rgba(0,0,0,0.15); }
+
+  @media (max-width: 640px) {
+    .resume-banner { flex-direction: column; align-items: flex-start; }
+    .resume-banner-actions { width: 100%; }
+    .btn-resume { flex: 1; text-align: center; }
+  }
+
+  @media (max-width: 640px) {
+
+    body { padding: 12px; }
+
+    .topbar { margin-bottom: 18px; }
+    .brand-name { display: none; }
+
+    /* Start screen */
+    .start-hero { padding: 12px 0 24px; }
+    .start-hero h1 { font-size: 2rem; margin-bottom: 10px; }
+    .start-hero p  { font-size: 13px; margin-bottom: 24px; }
+    .meta-pills    { gap: 8px; margin-bottom: 28px; }
+    .pill          { font-size: 12px; padding: 6px 11px; }
+    .btn-primary   { width: 100%; justify-content: center; padding: 14px 20px; }
+    .history-section { margin-top: 24px; }
+    .history-row   { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+
+    /* Quiz layout — hide sidebar, go single column */
+    .quiz-layout   { flex-direction: column; gap: 0; }
+    .q-sidebar     { display: none; }
+
+    /* Quiz header — stack timer below progress */
+    .quiz-header   { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 16px; }
+    .progress-wrap { margin-right: 0; }
+    .timer-display { justify-content: center; border-radius: var(--radius); }
+
+    /* Question card */
+    .q-card        { padding: 18px 16px; }
+    .q-text        { font-size: 1.05rem; }
+
+    /* Options */
+    .opt           { padding: 12px 14px; font-size: 13px; gap: 10px; }
+    .opt-letter    { width: 24px; height: 24px; font-size: 11px; flex-shrink: 0; }
+
+    /* Nav buttons */
+    .next-row      { gap: 10px; }
+    .next-row .btn-ghost,
+    .next-row .btn-primary { flex: 1; justify-content: center; padding: 12px 10px; font-size: 14px; }
+
+    /* Confirm screen */
+    .confirm-wrap  { margin-top: 30px; padding: 0 4px; }
+    .confirm-title { font-size: 1.6rem; }
+    .confirm-stats { gap: 8px; }
+    .cstat         { font-size: 12px; padding: 7px 12px; }
+    .confirm-actions { flex-direction: column; align-items: stretch; }
+    .confirm-actions .btn-ghost,
+    .confirm-actions .btn-primary { justify-content: center; width: 100%; }
+
+    /* Results */
+    .results-actions { flex-wrap: wrap; gap: 8px; }
+    .results-actions .btn-ghost,
+    .results-actions .btn-primary { flex: 1 1 calc(50% - 8px); justify-content: center; padding: 11px 8px; font-size: 13px; }
+
+    /* Breakdown */
+    .breakdown-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .breakdown-stats  { gap: 8px; }
+    .bstat            { min-width: 90px; padding: 12px; }
+    .bd-preview       { max-width: 120px; }
+
+    /* Review */
+    .review-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .review-nav    { gap: 8px; }
+    .review-nav .btn-ghost { padding: 10px 12px; font-size: 13px; }
+    .review-card   { padding: 18px 14px; }
+    .review-opt    { padding: 10px 12px; font-size: 13px; }
+
+    /* Modal */
+    .modal-box { padding: 24px 18px; }
+
+    /* Toast */
+    .tab-toast { min-width: unset; max-width: calc(100vw - 24px); left: 12px; right: 12px; transform: translateY(-120px); }
+    .tab-toast.visible { transform: translateY(0); }
+  }
+
 </style>
 </head>
 <body>
@@ -815,11 +960,28 @@
       </div>
       <span class="brand-name">Exam</span>
     </div>
-    <div class="tag">Money Market</div>
+    <div class="topbar-right">
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle light/dark mode">
+        <svg id="theme-icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg id="theme-icon-sun"  viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+      <div class="tag">Money Market</div>
+    </div>
   </div>
 
   <!-- START SCREEN -->
   <div id="screen-start" class="screen active">
+    <!-- RESUME BANNER (shown only when saved progress exists) -->
+    <div class="resume-banner" id="resume-banner" style="display:none">
+      <div class="resume-banner-text">
+        <div class="resume-banner-title">⚡ Unfinished exam found</div>
+        <div class="resume-banner-sub" id="resume-banner-sub">You left mid-way through. Pick up where you stopped?</div>
+      </div>
+      <div class="resume-banner-actions">
+        <button class="btn-resume ghost" onclick="discardAndStart()">Start fresh</button>
+        <button class="btn-resume primary" onclick="resumeQuiz()">Resume</button>
+      </div>
+    </div>
     <div class="start-hero">
       <h1><em>Money Market</em><br>Exam</h1>
       <p>Made by Dayyan for his children</p>
@@ -834,7 +996,7 @@
         </div>
         <div class="pill pill-pass">
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Pass mark: 85%
+          Pass mark: 80%
         </div>
       </div>
       <button class="btn-primary" onclick="startQuiz()">
@@ -1023,321 +1185,1283 @@
 </div>
 
 <script>
-const QUESTIONS = [
+const QUESTION_BANK = [
+  // Money Market Theory — pick 10 from 50
   {
-    q: `Question 1: A South African investor buys a US dollar-denominated negotiable certificate of deposit (NCD) at 12.5% with a face value of 1,000,000 and a maturity of 182 days.
-The maturity value is:
-a) 1,062,328.77
-b) 1,063,194.44
-c) 1,062,238.77
-d) 1,063,914.44?`,
-    opts: ["1,062,328.77", "1,063,194.44", "1,062,238.77", "1,063,914.44"],
-    correct: 3,
-    feedback: ""
+    section: "Money Market Theory",
+    pick: 10,
+    pool: [
+        {
+          q: "Which of the following statements about the money market are correct?\n\nI. The money market refers to a physical location where short-term financial claims are traded.\nII. \"Short-term\" in the money market context refers to any period not exceeding 12 months.\nIII. The money market involves lending and borrowing between entities with surplus funds and those needing short-term funds.\nIV. Money market transactions are always conducted face-to-face between parties.",
+          opts: ["I and III", "II and III", "I, II, and IV", "II, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about wholesale versus retail money markets are correct?\n\nI. The wholesale money market involves transactions between large borrowers and lenders such as commercial banks and large corporates.\nII. A bank would regard a R500,000 deposit from a corporate client as retail business while the same amount from a private individual would be wholesale business.\nIII. Retail money market instruments such as personal loans and ordinary bank deposits are tradable instruments.\nIV. Wholesale deposits at banks significantly exceed retail deposits.",
+          opts: ["I and IV", "I, II, and III", "II and III", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following are purposes of the money market?\n\nI. Financing the corporate and banking sectors' short-term needs\nII. Providing a venue for long-term capital raising through equity issuance\nIII. Facilitating government financing of short-term projects\nIV. Enabling price discovery for interest rates on securities with maturities from one day to 12 months",
+          opts: ["I, II, and III", "I, III, and IV", "II and IV", "II, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about participants in the money market are correct?\n\nI. The South African Reserve Bank (SARB) plays a dominant position and its subsidiary, the Corporation for Public Deposits (CPD), invests short-term surplus funds of public sector bodies.\nII. Foreign investors play a material role in the South African money market, comparable to their role in the capital market.\nIII. The Public Investment Corporation (PIC) is responsible primarily for managing pension funds of government employees.\nIV. Parastatals such as Eskom and Transnet may at times borrow funds in the money market.",
+          opts: ["I, II, and III", "I, III, and IV", "II and IV", "I, II, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following correctly describe borrowers in the money market?\n\nI. Ultimate borrowers issue primary securities, which should not be confused with the primary market.\nII. The central government typically borrows by issuing Treasury bills to finance its short-term liquidity needs.\nIII. The SARB borrows in the money market by issuing debentures for funding purposes to raise capital.\nIV. Financial intermediaries issue indirect securities, which include liabilities of deposit intermediaries like banks.",
+          opts: ["I, II, and III", "II, III, and IV", "I, II, and IV", "I, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about lenders in the money market are correct?\n\nI. The corporate sector is the largest ultimate lender in the money market, with mining houses being major corporate investors.\nII. The SARB invests in the money market primarily to generate returns on its excess reserves.\nIII. Non-deposit intermediaries include pension funds, the Public Investment Corporation, and collective investment schemes.\nIV. Quasi-financial intermediaries (QFIs) such as stokvels and micro-lenders borrow and lend to the same extent as major financial intermediaries.",
+          opts: ["I and III", "I, II, and IV", "II, III, and IV", "I, II, and III"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about brokers and dealers are correct?\n\nI. A broker acts as an agent, charging a fee for buying and selling securities at the request of another party.\nII. A broker takes ownership of securities when matching orders between buyers and sellers.\nIII. A dealer acts as a principal, standing ready to buy a security for its own account at its bid price or sell from its own account at its offer price.\nIV. Dealers who buy and sell securities on a very short-term speculative basis are sometimes known as jobbers.",
+          opts: ["I, II, and III", "I, III, and IV", "II and IV", "II, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about classification of money market securities are correct?\n\nI. Fixed income securities refer only to investments with fixed payment amounts throughout the life of the debt.\nII. All money market securities are considered short-term fixed-income securities.\nIII. Marketability refers to the ease with which holders of securities can recover their investments, either by recourse to the issuer or a secondary market.\nIV. A personal IOU is an example of a marketable security.",
+          opts: ["I and IV", "II and III", "I, II, and III", "II, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following are wholesale marketable money market securities traded in the South African financial system?\n\nI. Bankers' acceptances (noting they no longer trade as of September 2013)\nII. Treasury bills\nIII. Negotiable certificates of deposit\nIV. Personal loans from retail banking",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the money market versus capital market are correct?\n\nI. The bond market and share market together form part of the capital market.\nII. \"Long term\" in the capital market refers to any period in excess of twelve months.\nIII. A bond originally issued for twenty years would be regarded as a money market instrument after nineteen years have passed.\nIV. Longer-dated negotiable certificates of deposit (NCDs) are treated exactly as bonds in respect of issue and dealing mathematics.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the regulatory structure of the South African money market are correct?\n\nI. The money market in South Africa is subject to specific comprehensive legislation governing all transactions.\nII. The money market is an over-the-counter (OTC) market that relies to a large extent on mutual trust among market participants.\nIII. Because OTC money market transactions are not guaranteed as on an exchange, investors could face counterparty credit (default) risk.\nIV. Despite being an OTC market, many money market instruments are issued by large financial institutions that are themselves subject to regulatory legislation.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about bearer instruments are correct?\n\nI. A bearer instrument requires the issuer to maintain a continuous record of ownership changes throughout the life of the instrument.\nII. Whoever is in physical possession of the bearer certificate is the de facto owner.\nIII. For investors wishing to retain anonymity and protect their investment strategy, bearer instruments are highly desirable.\nIV. In the event of fraud, loss, or theft of a bearer instrument, ownership is extremely easy to prove.",
+          opts: ["I and IV", "II and III", "I, II, and III", "II, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about price quotations and spreads in the money market are correct?\n\nI. Virtually all money market instruments in South Africa are quoted and traded on price rather than interest rate.\nII. A dealer quoting 7.60% \u2013 7.55% for Treasury bills means the dealer will buy at 7.60% and sell at 7.55%.\nIII. The difference between the bid and offer (5 basis points in the example) represents the dealer's profit.\nIV. The client will buy Treasury bills from the dealer at 7.55% and sell them to the dealer at 7.60%.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about trading book versus banking book are correct?\n\nI. A bank's trading book consists of positions held either with trading intent or to hedge other elements of the trading book.\nII. To be eligible for trading book capital treatment, financial instruments must either be free of restrictive covenants on tradability or be completely hedgeable.\nIII. Positions in the trading book should be frequently and accurately valued, and the portfolio should be actively managed.\nIV. All financial instruments that are held to maturity, regardless of whether they are actively traded, are recorded in the trading book.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about settlement of money market securities in South Africa are correct?\n\nI. Treasury bills are settled on a T+0 basis (same day as the trade).\nII. All money market securities in South Africa except Treasury bills are settled on a T+0 basis.\nIII. Treasury bills are settled on a T+3 basis (3 working days after the trade).\nIV. All money market securities including Treasury bills are settled on a T+1 basis.",
+          opts: ["I and II", "II and III", "III only", "I and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the dematerialisation of money market instruments in South Africa are correct?\n\nI. Dematerialisation of money market instruments was implemented on all new issues on a phased-in basis from an agreed point in time.\nII. Existing instruments issued in paper form were immediately converted into electronic certificates.\nIII. The paper market and dematerialised market could coexist to the extent that demand still existed for paper instruments.\nIV. The move to a completely electronic issuing, trading, and settlement system for STRATE categories 1 and 2 money market securities was completed in February 2010.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the National Payment System (NPS) are correct?\n\nI. The NPS refers to the management, administration, operation, regulation, and supervision of payment, clearing, and settlement systems in South Africa.\nII. Any transaction between Bank A and one of its own clients requires settlement through the NPS.\nIII. The SARB acts as overseer of the NPS through its National Payment System department (NPSD).\nIV. All interbank fund transfers are facilitated by the SARB's South African Multiple Option Settlement (SAMOS) system.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the interbank market are correct?\n\nI. The interbank market refers to the market for bank loans or deposits among banks on an overnight basis.\nII. A bank with a negative balance in its settlement account at the end of the day is allowed to carry that negative balance to the following morning.\nIII. Banks with positive reserve balances will try to lend these reserves to deficit banks on an overnight basis.\nIV. Borrowing from the SARB requires collateral, while interbank overnight loans are typically unsecured provided they do not exceed existing credit lines between banks.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about JIBAR (Johannesburg Interbank Average Rate) are correct?\n\nI. JIBAR is published by the JSE and used as a reference floating interest rate for ZAR-denominated financial transactions.\nII. JIBAR represents interest rates on overnight deposits only.\nIII. The banks are polled for mid-points of their negotiable certificate of deposit rates for maturities of 1, 3, 6, 9, and 12 months.\nIV. JIBAR is an offered rate (similar to LIBOR) where banks quote the rate at which they will lend money to another bank.",
+          opts: ["I and III", "I, II, and IV", "II, III, and IV", "I, II, and III"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about SABOR, RODR, and overnight FX rate are correct?\n\nI. SABOR is a volume-weighted average interbank overnight funding rate published by the Reserve Bank.\nII. RODR is a weighted average of overnight call deposit rates paid by selected banks with which the JSE places daily margin deposits.\nIII. The overnight FX rate is an implied rate on short-term rand funding derived from the foreign exchange swap market, including overnight and Tom Next FX swaps.\nIV. The Top 20 call rate is published daily by the SARB and widely used as a benchmark for retail deposits.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the cash reserve requirement is correct?",
+          opts: ["The cash reserve requirement changes daily based on market conditions.", "Banks hold required reserve balances in their reserve accounts at the SARB, and this requirement has been constant at 2.5% since 1998.", "The cash reserve requirement is waived for banks that maintain positive balances in their trading books.", "The SARB adjusts the cash reserve requirement monthly based on the volume of interbank lending."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following money market instruments are eligible as statutory liquid assets that banks may hold in terms of prudential banking requirements?",
+          opts: ["Negotiable certificates of deposit (NCDs) and bankers' acceptances", "Treasury bills, Land Bank bills, and SARB debentures", "Commercial paper and floating rate notes", "Call bonds and bridging bonds"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "SABOR (South African Benchmark Overnight Rate on Deposits) is compiled using three different interest rate elements. Which of the following correctly lists these three elements?",
+          opts: ["Interbank overnight funding, Top 20 call rate, and overnight FX rate from foreign exchange swap market", "JIBAR rate, repo rate, and prime lending rate", "Treasury bill rate, negotiable certificate of deposit rate, and bankers' acceptance rate", "RODR, LIBOR, and Euribor"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "What is the distinction between RODR and JIBAR?",
+          opts: ["RODR is a weighted average of overnight call deposit rates for margin deposits, while JIBAR represents longer-term deposit rates (1 to 12 months).", "RODR is published by the JSE while JIBAR is published by the SARB.", "RODR applies to foreign exchange swaps while JIBAR applies to domestic deposits only.", "RODR is a bid rate while JIBAR is an offered rate with a bid-offer spread."],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about FX swaps and the overnight FX rate is correct?",
+          opts: ["In an FX swap, currencies are bought and sold on an outright permanent basis, similar to spot transactions.", "An overnight (O/N) FX swap involves borrowing/buying rand for value today (T+0) and selling/returning it by tomorrow morning.", "The forward points in an FX swap are calculated using only the interest rate of the rand, ignoring the foreign currency rate.", "FX spot transactions always settle on a T+0 basis, meaning the same day the trade is executed."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the nature of the money market are correct?\n\nI. The money market has no central physical location; transactions are conducted via telecommunications equipment, telephone, or computers.\nII. Most trading occurs face-to-face on a formal exchange floor.\nIII. Every transaction in the money market is followed up by supporting documentation.\nIV. It is money itself that is traded in the money market, not financial claims.",
+          opts: ["I and III", "I, II, and IV", "II and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about direct versus indirect financing in the money market are correct?\n\nI. Indirect financing involves a financial intermediary between lenders and borrowers.\nII. Direct financing occurs without the help of a financial intermediary.\nIII. The lending and borrowing process in the money market can only occur through indirect financing.\nIV. When a company issues commercial paper directly to investors, that is an example of direct financing.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the purposes of the money market are correct?\n\nI. Cash management involves companies, asset managers, banks, government, and private individuals using money market securities to invest excess cash.\nII. Monetary policy is implemented by the central bank using money market instruments to manage liquidity in the banking sector.\nIII. The money market plays no role in financial sector regulation.\nIV. The price discovery process in the money market leads to a spectrum of representative interest rates for maturities from one day to 12 months.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the SARB's role in the money market are correct?\n\nI. The SARB uses money market instruments to manage liquidity in the banking sector as part of monetary policy.\nII. The SARB borrows in the money market by issuing debentures for funding purposes.\nIII. The SARB's Monetary Policy Committee sets the trend for all short-term interest rate products when it announces the repo rate.\nIV. The SARB acts as a major borrower of funds for its own operational needs.",
+          opts: ["I and III", "I, II, and IV", "II, III, and IV", "I, II, and III"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about banks' role in the money market are correct?\n\nI. Banks are the custodians of the general public's money and play the most prominent role in the South African money market.\nII. Banks act as financial intermediaries by accepting deposits from savers and lending those funds to borrowers.\nIII. Banks are the main medium through which the central bank intervenes in the South African money market.\nIV. Banks do not issue money market instruments; they only trade existing instruments.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about ultimate borrowers versus financial intermediaries as borrowers are correct?\n\nI. Ultimate borrowers include the government and corporate sectors.\nII. Securities issued by ultimate borrowers are called indirect securities.\nIII. Financial intermediaries issue indirect securities.\nIV. The central government is usually the largest ultimate borrower in the money market.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about direct financing by certain borrowers are correct?\n\nI. Some large companies and parastatals borrow funds by selling short-term commercial paper directly to investors.\nII. Direct financing requires a financial intermediary to facilitate the transaction.\nIII. Ultimate borrowers normally approach a financial intermediary to obtain short-term funding.\nIV. Direct financing is only available to government entities, not private companies.",
+          opts: ["I and III", "I, II, and IV", "II and IV", "I, II, and III"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the primary and secondary money markets are correct?\n\nI. Non-marketable securities only have primary markets.\nII. Marketable instruments have both primary and secondary markets.\nIII. The primary market is where existing securities are traded between investors.\nIV. Secondary markets allow holders to sell claims to recover their investments.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about short and long positions in the money market are correct?\n\nI. When a dealer purchases securities, he is said to have a long position.\nII. A dealer goes long in anticipation of a price rise.\nIII. A short position refers to a situation where a security has been sold and must be covered by a corresponding purchase.\nIV. A dealer shorts an instrument by buying it.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about liquid assets and Reserve Bank collateral are correct?\n\nI. The only money market instruments banks may hold as statutory liquid assets are Treasury bills, Land Bank bills, and SARB debentures.\nII. These instruments may be pledged as collateral when banks borrow from the SARB under the repo system.\nIII. Securities pledged under the repo system still qualify as liquid assets for statutory purposes.\nIV. Banks may use a certain percentage of their liquid asset holdings to borrow from the SARB during a specific day via the SAMOS system as intraday loans.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the Central Securities Depository (CSD) and CSD participants are correct?\n\nI. A CSD holds securities in custody and facilitates transfer of ownership electronically.\nII. STRATE is the CSD for equities and bonds in South Africa but does not handle money market securities.\nIII. A central securities depository participant (CSDP) is an entity registered to liaise directly with the CSD.\nIV. Only a few large institutions have qualified as approved CSDPs in South Africa due to stringent criteria.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about SWIFT are correct?\n\nI. SWIFT supplies secure messaging services and interface software to financial institutions.\nII. SWIFT holds accounts for its members and performs clearing and settlement functions.\nIII. SWIFT does not facilitate funds transfer; it sends payment orders that must be settled via correspondent accounts.\nIV. SWIFT is based in Belgium and is an industry-owned cooperative.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the overnight interbank market are correct?\n\nI. It is an important indicator of liquidity conditions in the very short end of the money market.\nII. It responds immediately to any changes in the Reserve Bank's repo rate.\nIII. Transparency in the interbank market ensures that price discovery of instruments is effective.\nIV. The South African interbank overnight lending market requires collateral for all transactions, even between large banks.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the reserve funds market are correct?\n\nI. The reserve funds market originates from banks' obligation to hold a percentage of deposits from the public in an account at the SARB.\nII. The cash reserve requirement is known as the structural cash reserve requirement.\nIII. In addition to cash reserve accounts, banks maintain current or \"settlement\" accounts with the SARB.\nIV. The nett balances in banks' settlement accounts reflect market liquidity and result from daily settlement processes.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 3,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about sources of excess liquidity for banks are correct?\n\nI. For banks with surplus balances, sources of excess liquidity are usually free or non-borrowed reserves.\nII. Excess liquidity can also stem from borrowed reserves.\nIII. The Reserve Bank's main repo auctions provide the market's estimated liquidity needs for a week.\nIV. Deviations from estimated liquidity needs never occur on a daily basis.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about banks with negative settlement balances are correct?\n\nI. Negative balances in a bank's settlement account at the end of the day are not allowed.\nII. Negative balances must be settled before the following morning.\nIII. A bank with a negative balance can borrow from the SARB, which requires collateral.\nIV. If a bank borrows from the SARB on a day other than the main repo auction day, the SARB may charge a penalty rate.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 3,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about banks with positive settlement balances are correct?\n\nI. Positive balances are allowed by the SARB.\nII. The SARB has the discretion to pay banks a compromised (lower) interest rate on surplus balances via its standing facility.\nIII. It makes good business sense to leave surplus balances in the settlement account because the SARB pays a competitive rate.\nIV. Banks with positive reserve balances will try to lend these reserves to deficit banks on an overnight basis.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about interbank overnight lending in South Africa are correct?\n\nI. Banks (especially large ones) have unsecured credit lines with each other, meaning no collateral is required.\nII. Surplus overnight cash deposited by Bank A with Bank B is done at the same rate as cash borrowed by Bank B from Bank A.\nIII. If the source of funds placed by the surplus bank is borrowed reserves, the rate paid/received equals the repo rate.\nIV. If the source is free reserves, the rate would be higher than the repo rate.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the standard size of interbank transactions are correct?\n\nI. Trading between banks often dominates transactions in the South African financial markets.\nII. Some banks publish bid-offer spreads on interest rate products on their websites, typically applying to transactions with a minimum notional value of R50 million.\nIII. For corporates trading on the OTC market, transaction sizes are often much smaller and each deal is structured individually.\nIV. The same standardised terms apply to all corporate OTC trades regardless of the company's profile.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the objectives for establishing SABOR are correct?\n\nI. To provide the market and SARB with benchmarks for rates paid on overnight interbank funding.\nII. To enhance transparency and price discovery in the overnight portion of the money market.\nIII. To replace JIBAR as the primary benchmark for all money market maturities.\nIV. To have a reliable indicator of liquidity conditions in the overnight market.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the Top 20 call rate is correct?",
+          opts: ["It is a weighted average of the twenty highest rates paid by banks on demand deposits from non-bank clients, excluding rates with a fixed link to the prime rate, repo rate, or any other term rate.", "It is published daily by the SARB and widely available to the public.", "It represents the average of all call deposit rates offered to corporate clients regardless of the rate type.", "It includes rates that are linked to the prime rate and repo rate to ensure representativeness."],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about FX spot and outright forward transactions is correct?",
+          opts: ["FX spot transactions settle on a T+2 basis (2 days after the trade).", "FX spot transactions always settle on a T+0 basis (same day).", "Outright FX forward transactions settle on a T+2 basis.", "Any settlement date after T+1 is considered an FX spot transaction."],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following correctly describes a tomorrow next (Tom/Next or T/N) FX swap?",
+          opts: ["A counterparty borrows/buys rand for value today (T+0) and sells/returns it by tomorrow morning.", "A counterparty borrows/buys rand for value tomorrow (T+1) and sells/returns it the next day.", "A counterparty borrows/buys rand for value T+2 and returns it after one week.", "A counterparty exchanges currencies on an outright permanent basis with no reversal."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "What is the implied interest rate for funding in a particular currency derived from?",
+          opts: ["The forward points in an FX swap, given the interest rate of the other currency.", "The spot exchange rate only.", "The difference between the bid and offer price of a Treasury bill.", "The JIBAR rate for the corresponding maturity."],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the uniqueness of the South African interbank overnight lending market is correct?",
+          opts: ["All interbank overnight loans require collateral regardless of the banks involved.", "Unlike borrowing from and lending to the corporate sector, only one interest rate is applicable in the unsecured interbank deposit market, provided amounts do not exceed relevant credit lines.", "The overnight interbank market in South Africa is fully transparent with all rates publicly published in real time.", "Small banks always receive the same interbank rate as large banks regardless of credit lines."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following is an indirect security?",
+          opts: ["Reserve Bank Debentures", "Commercial Paper", "Treasury Bills", "Shares"],
+          correct: 0,
+          feedback: ""
+        },
+    ]
   },
+  // Calculations — pick 10 from 27
   {
-    q: `Question 2: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
+    section: "Calculations",
+    pick: 10,
+    pool: [
+        {
+          q: "A money market transaction settles on 25 April and matures on 15 May. Using the South African rand convention (ACT/365), what is the time factor \"n\" used for this calculation?",
+          opts: ["20/360", "21/365", "20/365", "21/360"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A Treasury bill with a nominal value of R5,000,000 is issued for 182 days at a discount rate of 7.45% p.a. Calculate the discount amount (DA).",
+          opts: ["R185,739.73", "R183,194.44", "R186,250.00", "R184,210.53"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Calculate the consideration for a 91-day Banker's Acceptance with a face value of R2,000,000 trading at a discount rate of 8.12% p.a.",
+          opts: ["R1,960,112.44", "R1,959,511.23", "R1,958,955.56", "R1,962,341.10"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "A 182-day discount instrument is trading at a discount rate of 6.50% p.a. What is its price in rand per cent format, rounded to three decimal places?",
+          opts: ["R96.815", "R96.750", "R96.759", "R96.711"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A 91-day Treasury bill is issued at a discount rate of 9.25% p.a. What is the equivalent money market yield (i_y)?",
+          opts: ["9.25%", "9.38%", "9.47%", "9.52%"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "An investor requires a 10.50% p.a. money market yield on a 182-day discount security. What is the equivalent discount rate (i_d) they should use for tendering?",
+          opts: ["9.85%", "9.98%", "10.04%", "10.50%"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "A R10,000,000 Negotiable Certificate of Deposit (NCD) is issued for 273 days at an interest rate of 11.20% p.a. Calculate the maturity value.",
+          opts: ["R10,837,698.63", "R10,849,333.33", "R10,812,450.00", "R10,825,600.00"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "An NCD with a maturity value of R1,057,591.78 has 60 days remaining to maturity. If the current market yield is 9.50% p.a., what are the proceeds (P) from selling it in the secondary market?",
+          opts: ["R1,041,755.20", "R1,042,333.15", "R1,041,329.92", "R1,040,111.44"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "An investor buys a R1,000,000 NCD at par with an issue rate of 12.00% p.a. After holding it for 45 days, what is the amount of accrued interest they would report in their portfolio?",
+          opts: ["R14,666.67", "R15,000.00", "R14,835.62", "R14,794.52"],
+          correct: 3,
+          feedback: ""
+        },
+        {
+          q: "An investor buys a money market security for R1,000,000 and sells it 30 days later for R1,011,871.81. Calculate the annualised holding period yield.",
+          opts: ["11.87%", "14.25%", "14.44%", "13.98%"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A US dollar-denominated NCD has a quoted yield of 5.40% p.a. on an ACT/360 basis. What is the equivalent yield expressed on an ACT/365 basis?",
+          opts: ["5.33%", "5.48%", "5.40%", "5.55%"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "A 182-day Treasury bill is quoted at a rand per cent price of 96.250. Calculate the discount rate (i_d).",
+          opts: ["7.35%", "7.41%", "7.52%", "7.60%"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A R5,000,000 NCD is issued for an 18-month period at a simple interest rate of 10.5% p.a. Calculate the maturity value.",
+          opts: ["R5,525,000", "R5,750,000", "R5,787,500", "R5,815,400"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "An NCD is issued for R1,000,000 for 91 days at 8.5% p.a. After 30 days, the market yield falls to 8.1% p.a. What are the secondary market proceeds if the NCD is sold on that day?",
+          opts: ["R1,007,552.56", "R1,006,986.30", "R1,008,122.14", "R1,007,112.45"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "A discount instrument with 273 days to maturity has a discount rate of 7.25% p.a. Calculate its price in rand per cent format.",
+          opts: ["R94.815", "R94.577", "R94.333", "R94.550"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "A 182-day discount security has a price of 0.96762. Calculate its money market yield.",
+          opts: ["6.50%", "6.64%", "6.71%", "6.82%"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Under the 30/360 day count convention, how many days of interest accrue between 27 February and 7 March in a non-leap year?",
+          opts: ["9 days", "8 days", "10 days", "5 days"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "According to the international day count conventions, which market(s) apply the 30/360?",
+          opts: ["EMU bonds", "US corporate bonds", "US money market", "US Treasury bonds"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "A bill with a face value of R1,000,000 and 91 days to maturity has a yield (i_y) of 9.47% p.a. Calculate the consideration.",
+          opts: ["R976,938.36", "R977,050.12", "R976,815.20", "R976,934.42"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "According to the international day count conventions, which market(s) apply the Actual/364?",
+          opts: ["UK & Hong Kong", "US & EMU", "Kenya & Mauritius", "Japan & Australia"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "An investor places R500,000 into a money market account offering a nominal interest rate of 9.25% p.a., compounded monthly. Calculate the effective annual yield for this investment.",
+          opts: ["9.25%", "9.58%", "9.65%", "9.71%"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A financial institution offers a nominal rate of 11% p.a. compounded quarterly. What is the equivalent nominal rate if interest were to be compounded monthly?",
+          opts: ["10.90%", "11.00%", "11.10%", "10.82%"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Calculate the future value of R250,000 invested for 18 months at a nominal interest rate of 10.5% p.a., where interest is compounded semi-annually.",
+          opts: ["R290,312.50", "R291,562.50", "R291,478.36", "R289,375.00"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Calculate the present value of R291,478.36 invested for 18 months at a nominal interest rate of 10.5% p.a., where interest is compounded semi-annually.",
+          opts: ["R260,000", "R270,000", "R250,000", "R280,000"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A money market fund prices its assets monthly, resulting in interest accruing monthly (ACT/365). If the quoted nominal rate is 8.75% p.a., what is the effective annual yield?",
+          opts: ["8.91%", "9.04%", "9.11%", "9.22%"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "If an effective annual yield of 12.50% is required, what is the maximum nominal rate an investor should accept for an account that compounds interest quarterly?",
+          opts: ["11.85%", "11.95%", "12.00%", "12.11%"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Calculate the principal amount (PV) required today to reach a target value of R1,500,000 in two years, assuming a nominal interest rate of 11.5% p.a. compounded quarterly.",
+          opts: ["R1,195,212.44", "R1,195,673.14", "R1,201,455.30", "R1,189,445.62"],
+          correct: 1,
+          feedback: ""
+        },
+    ]
   },
+  // Treasury Bills — pick 5 from 17
   {
-    q: `Question 3: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
+    section: "Treasury Bills",
+    pick: 5,
+    pool: [
+        {
+          q: "Which of the following statements about Treasury bills (TBs) are correct?\n\nI. A Treasury bill is a short-term fixed-interest money market instrument of the discount variety.\nII. Treasury bills are issued by the central government and are fully secured and guaranteed by the government.\nIII. Treasury bills are currently issued only for a single maturity of 12 months.\nIV. Special issues of TBs may have other maturities and are used for bridging finance purposes.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the role and characteristics of Treasury bills are correct?\n\nI. TBs help finance government budget deficits, but a large portion is issued to fund maturing issues.\nII. The National Treasury never squares (closes out) its short-term loan book, so it maintains an ever-increasing TB book.\nIII. TB interest rates serve as a benchmark indicator of money market conditions.\nIV. TBs are coupon-bearing instruments that pay interest semi-annually.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about Treasury bills as discount instruments are correct?\n\nI. TBs are issued at a discount to face value and redeemed at face (par) value.\nII. TBs trade in the secondary market at less than face value.\nIII. The discount rate on a TB is always higher than the yield.\nIV. The yield on a TB is calculated using the discount rate and the price.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the pricing of primary issue Treasury bills are correct?\n\nI. Primary issues of TBs are auctioned on a price basis.\nII. Prices must be expressed in a rand percentage format derived from the desired discount rate.\nIII. Prices must be rounded to the nearest half cent per R100, meaning the third decimal in the R% format must be 0 or 5.\nIV. The calculation of the tender price requires using four decimal places in the answer.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the safety and marketability of Treasury bills are correct?\n\nI. Globally, yields on TBs are slightly lower than for other money market instruments because they are government-guaranteed.\nII. TBs are highly traded in many international money markets.\nIII. TBs are often used as collateral by commercial banks when borrowing from the central bank.\nIV. TBs are bearer instruments, meaning the owner is anonymous.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the dematerialisation and electronic issuance of Treasury bills are correct?\n\nI. Following the final implementation of dematerialisation, physical certificates no longer exist for TBs.\nII. All TBs are issued electronically using the STRATE money market system.\nIII. Parties wishing to participate in TB tenders must be registered in STRATE and receive a securities ownership register (SOR) account.\nIV. TBs purchased by banks for collateral purposes are recorded in the Central Bank Collateral Management (CBCM) system.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 3,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the Money Market Internet System (MMIS) and related systems are correct?\n\nI. Bids for TBs can only be submitted electronically through the SARB's MMIS.\nII. Any individual, corporate, or financial institution can tender for TBs, but they must appoint a CSDP to effect payment.\nIII. All payments to the Reserve Bank for TB purchases are facilitated by the SAMOS system.\nIV. The MMSS operated by STRATE manages issuing, record keeping, interest payments, and tracking of TB ownership.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 3,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the minimum tender amount and the role of banks in TB auctions are correct?\n\nI. The minimum amount for bidding on TBs is R100,000, thereafter in multiples of R100,000.\nII. Tenders are usually dominated by commercial banks on their own behalf.\nIII. Banks use TBs as collateral to obtain funds from the SARB either through the repo system or as intraday loans.\nIV. TBs qualify as prescribed liquid assets for banks under the Banks Act.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the American versus Dutch tendering systems for TBs are correct?\n\nI. South Africa uses the American tendering system for normal TB auctions.\nII. Under the American system, bids are allotted sequentially in descending order of price.\nIII. Under the Dutch system, all successful bidders are allotted TBs according to the auction's clearing price.\nIV. In the Dutch system, a partial allotment may be made to participants with bids at the cut-off (clearing) price.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about special short-dated Treasury bill auctions are correct?\n\nI. Special short-dated TBs have to be submitted on a discount interest rate basis.\nII. Each bid for a special auction must state the discount rate expressed in multiples of 0.005%.\nIII. In a special auction, the tenderer who submits the lowest discount rate is first allotted in full.\nIV. Special TB auctions are conducted weekly as a standard practice.",
+          opts: ["I and III", "I, II, and IV", "II and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the secondary market for Treasury bills are correct?\n\nI. In South Africa, the secondary market for TBs is very active because banks constantly trade them.\nII. A price maker in TBs will quote a bid-offer spread, buying at a lower price (higher discount rate) and selling at a higher price (lower discount rate).\nIII. The higher the TB discount rate, the lower the price.\nIV. The selling price (offer) is higher than the buying price (bid).",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "II and III"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the redemption of Treasury bills and record-keeping are correct?\n\nI. Redemption payments for TBs are processed between 09h00 and 10h00 on their maturity dates.\nII. The SARB makes redemption payments via the SAMOS system.\nIII. The SOR maintained by STRATE is the master record holder that tracks every TB held by all entities (banks and non-banks).\nIV. The CBCM at the SARB keeps record of all TBs, including those not lodged as collateral.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "An investor wants to earn a discount rate of 12.45% on a 91-day Treasury bill. He calculates the price as 0.96896 (R96.896%). What price must he submit on the tender form, and why?",
+          opts: ["R96.896% because three decimal places are required with no further rounding.", "R96.895% because the third decimal (last digit) must be either 0 or 5.", "R96.900% because prices must be rounded to the nearest 0.1%.", "R96.890% because discount rates must be expressed in multiples of 0.01%."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements correctly describes the difference between the American and Dutch tendering systems as applied to Treasury bill auctions in South Africa?",
+          opts: ["In the American system, all successful bidders receive TBs at the same clearing price, while in the Dutch system, each bidder pays their own bid price.", "In the American system, tenders are submitted on an interest rate basis, while in the Dutch system, tenders are submitted on a price basis.", "In the American system, bids are allotted sequentially in descending order of price (highest price first), while in the Dutch system, all successful bidders are allotted at the clearing price.", "The American system is used only for special short-dated TBs, while the Dutch system is used for weekly tenders."],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Three market makers quote the following 45-day secondary market TB discount rates (bid \u2013 offer):\nBank A: 7.83% \u2013 7.68%\nBank B: 7.84% \u2013 7.67%\nBank C: 7.82% \u2013 7.64%\n\nWhat is the best bid and best offer for an investor (price taker), and which bank should the investor buy from and sell to?",
+          opts: ["Best bid 7.82% (Bank C), best offer 7.68% (Bank A); buy from Bank A, sell to Bank C.", "Best bid 7.84% (Bank B), best offer 7.64% (Bank C); buy from Bank C, sell to Bank B.", "Best bid 7.83% (Bank A), best offer 7.67% (Bank B); buy from Bank B, sell to Bank A.", "Best bid 7.82% (Bank C), best offer 7.64% (Bank C); buy and sell from Bank C."],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the basic rule for price takers (investors) in the secondary market for money market securities such as Treasury bills is correct?",
+          opts: ["Buy at the best offer (lowest offer rate) and sell at the best bid (highest bid rate).", "Buy at the best offer (highest offer rate) and sell at the best bid (lowest bid rate).", "Buy at the best bid (lowest bid rate) and sell at the best offer (highest offer rate).", "Buy at the best bid (highest bid rate) and sell at the best offer (lowest offer rate)."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "A Treasury bill with 45 days to maturity is quoted at a discount rate of 7.70% (offer) and 7.85% (bid). Which of the following correctly describes the corresponding prices and the dealer's intention?",
+          opts: ["The bid price is higher than the offer price because the dealer wants to buy low and sell high.", "The offer price is higher than the bid price because the dealer wants to buy at a lower price (higher discount rate) and sell at a higher price (lower discount rate).", "The bid and offer prices are identical because TBs trade at par in the secondary market.", "The bid discount rate is lower than the offer discount rate, meaning the dealer buys at a lower price than he sells."],
+          correct: 1,
+          feedback: ""
+        },
+    ]
   },
+  // SARB Debentures and NCDs — pick 5 from 20
   {
-    q: `Question 4: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
+    section: "SARB Debentures and NCDs",
+    pick: 5,
+    pool: [
+        {
+          q: "Which of the following statements about SARB debentures (RBDs) are correct?\n\nI. An RBD is a short-term transferable fixed-rate security issued by the SARB.\nII. RBDs are issued as a supplementary facility for banking institutions to invest their surplus short-term funds.\nIII. The SARB undertakes to pay only the principal on the redemption date, not the interest.\nIV. RBDs are issued for the purpose of monetary control (managing money market liquidity).",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the liquidity effect of issuing and redeeming SARB debentures are correct?\n\nI. Issuing RBDs drains the cash reserves of the banks because they transfer cash to the Reserve Bank.\nII. Issuing RBDs leads to an increase in the liquidity shortage in the market.\nIII. Redeeming RBDs reduces the banks' cash reserve position.\nIV. Redeeming RBDs restores the banks' original cash reserve position.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the characteristics of SARB debentures are correct?\n\nI. RBDs are transferable interest add-on securities, issued at par.\nII. Interest on RBDs is paid at maturity.\nIII. RBDs can be issued for a period up to one year in principle.\nIV. RBDs are only issued (and transferred) in multiples of R100,000.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the tenors and flexibility of SARB debentures are correct?\n\nI. Currently, the SARB issues four different tenors: 7-day, 14-day, 28-day, and 56-day.\nII. The SARB has the discretion to adjust or vary these maturities at any time.\nIII. The SARB may redeem the debentures prior to the due date.\nIV. RBDs are non-transferable and cannot be sold before maturity.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the eligibility and dematerialisation of SARB debentures are correct?\n\nI. RBDs qualify as a prescribed liquid asset for the banks.\nII. RBDs are not eligible for use as collateral for central bank accommodation.\nIII. RBDs were the first money market securities in South Africa to be fully dematerialised.\nIV. RBDs remain paper-based bearer instruments to this day.",
+          opts: ["I and III", "I and IV", "I, II, and III", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the primary issue auction of SARB debentures are correct?\n\nI. Primary issues of RBDs are auctioned on a yield basis.\nII. Primary issues of RBDs are auctioned on a price basis.\nIII. RBDs are allocated in ascending order of yields bid.\nIV. RBDs are allocated in descending order of yields bid.",
+          opts: ["I and III", "I and IV", "II and III", "II and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the settlement and minimum tender amount for SARB debentures are correct?\n\nI. RBD purchases have to be paid for on the same day because settlement is on a T+0 basis.\nII. RBD purchases settle on a T+3 basis (like Treasury bills).\nIII. The minimum tender amount for RBDs is R100,000.\nIV. The minimum tender amount for RBDs is R1 million.",
+          opts: ["I and III", "I and IV", "II and III", "II and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the secondary market and transfer of SARB debentures are correct?\n\nI. A secondary market in RBDs exists but is limited due to their short maturity periods.\nII. The secondary market for RBDs is highly liquid and actively traded daily.\nIII. RBDs qualify as liquid assets and may be used as collateral for banks seeking SARB accommodation.\nIV. If RBDs not kept as collateral are sold, transfer of beneficial ownership is registered electronically in the SOR operated by STRATE.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the redemption of SARB debentures are correct?\n\nI. Redemption payments for RBDs are processed early in the morning of the maturity date.\nII. The SARB makes redemption payments via the SAMOS system.\nIII. Redemption payments are made only for RBDs held in the CBCM, not for those in STRATE.\nIV. Payments are made to financial institutions for RBDs held in the SOR account at STRATE as well as those in the CBCM.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the comparison between RBD yields and TB yields are correct?\n\nI. The yield on RBDs normally reflects supply and demand conditions in the market for SARB paper.\nII. The yield on RBDs is usually slightly lower than the yield on Treasury bills.\nIII. The yield on RBDs is usually significantly higher than the yield on Treasury bills due to higher risk.\nIV. Both RBDs and TBs are used as collateral, which affects their yield relationship.",
+          opts: ["I and II", "I and III", "II and IV", "III and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about negotiable certificates of deposit (NCDs) are correct?\n\nI. An NCD is a receipt issued by a bank acknowledging the deposit of a specific sum for a fixed period at a certain interest rate.\nII. Unlike an ordinary fixed deposit, an NCD can be sold before the maturity date.\nIII. NCDs are non-negotiable and must be held until maturity.\nIV. NCDs are issued at par value and redeemed at par plus interest.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the risk, liquidity, and interest rates of NCDs compared to other instruments are correct?\n\nI. NCDs carry higher rates of interest than Treasury bills of similar maturity because of higher default risk.\nII. NCDs do not qualify as a liquid asset and cannot be used as collateral for Reserve Bank accommodation.\nIII. The interest rate on a one-year NCD is slightly higher than the deposit rate on a one-year fixed term deposit of similar size.\nIV. NCDs represent the wholesale deposit market.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the interest rate comparison between NCDs and fixed term deposits are correct?\n\nI. The interest rate on a one-year NCD is slightly lower than the deposit rate on a one-year fixed term deposit of similar size.\nII. The NCD is more liquid (marketable) than the term deposit, which explains the rate difference.\nIII. A fixed deposit client cannot withdraw money within the term without penalty, so the bank offers an incentive.\nIV. The \"offer\" rate quoted to a corporate NCD investor from a bank is always significantly lower than the rate received by a retail investor on a fixed deposit of less than R1 million.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the factors influencing NCD yields and bank issuance limits are correct?\n\nI. Yields on NCDs are determined by supply and demand conditions, maturity, and the general level of short-term interest rates.\nII. Not all banks can issue NCDs at the same interest rate because their credit ratings may differ.\nIII. In terms of the Banks Act, the total amount of NCDs issued by a bank for periods not exceeding 12 months shall not exceed 20% of total funding-related liabilities to the public.\nIV. Banks are obliged to buy back their own NCDs before maturity upon investor request.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the rationale for limiting a bank's NCD issuance are correct?\n\nI. Without a limit, the potential exists for depositors (investors) to move large sums of money out of a bank.\nII. Banks lose liquidity when they buy back their own NCDs before maturity.\nIII. Fixed deposits are more easily reversed than NCDs without penalties.\nIV. Because NCDs can be held by any investor, it is difficult for banks to manage funding concentrations to a particular counterparty.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "A bank buys R30 million worth of 28-day SARB debentures at an interest rate of 5.65% per annum. What amount will the bank receive at maturity, and what is the nature of the security?",
+          opts: ["R30,130,027.41; RBDs are discount instruments issued below par.", "R30,130,027.41; RBDs are interest add-on securities issued at par.", "R29,870,000.00; RBDs are discount instruments like Treasury bills.", "R30,000,000.00; RBDs are interest add-on securities issued at par."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements correctly describes a difference between Treasury bills (TBs) and SARB debentures (RBDs) in terms of primary market auction basis?",
+          opts: ["TBs are auctioned on a yield basis; RBDs are auctioned on a price basis.", "TBs are auctioned on a price basis; RBDs are auctioned on a yield basis.", "Both are auctioned on a discount rate basis.", "Both are auctioned on a price basis, but TBs require rounding to the nearest half cent."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "An NCD is issued by a bank with a face value of R5 million, a maturity of 6 months, and an interest rate of 8% per annum (simple interest). The bank later buys back its own NCD before maturity. Which of the following statements about the consequences is correct?",
+          opts: ["The bank gains liquidity when it buys back its own NCD because it reduces its liabilities.", "The bank loses liquidity when it buys back its own NCD, whereas fixed deposits are not as easily reversed without penalties.", "The bank is legally required to buy back the NCD at the investor's request at any time.", "Buying back an NCD has no effect on the bank's liquidity position."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about indexed (variable-rate) NCDs is correct?",
+          opts: ["Indexed NCDs have interest rates fixed for the entire term and are not linked to any benchmark.", "Some banks issue prime rate-linked NCDs where holders receive interest in arrears on a monthly basis based on the average prime rate minus a margin.", "Indexed NCDs are always issued for periods of less than three years.", "Secondary market activity for prime rate-linked NCDs is extremely high and active."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "An investor wants to buy a SARB debenture. How must bids be expressed and how are they allotted?",
+          opts: ["Bids must be expressed as a price to the nearest 0.005%; allotted in descending order of price.", "Bids must be expressed as a rate to the nearest 0.005%; ranked and allotted in ascending order.", "Bids must be expressed as a price to the nearest 0.01%; allotted in descending order of price.", "Bids must be expressed as a rate to the nearest 0.01%; ranked and allotted in ascending order."],
+          correct: 1,
+          feedback: ""
+        },
+    ]
   },
+  // Repos and Carry Trades — pick 6 from 25
   {
-    q: `Question 5: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
+    section: "Repos and Carry Trades",
+    pick: 6,
+    pool: [
+        {
+          q: "Which of the following statements about repurchase agreements (repos) are correct?\n\nI. A repo is legally structured as a sale of assets with a simultaneous agreement to repurchase equivalent assets at a future date.\nII. The interest rate in a repo is determined at the maturity date based on prevailing market conditions.\nIII. In a classic repo, the seller of the asset is the borrower of money while the buyer is the lender of funds.\nIV. The underlying assets in a repo are typically high-quality bonds such as government bonds.",
+          opts: ["I, II, and III", "I, III, and IV", "II and IV", "I, II, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Regarding the ownership of collateral in a classic repo, which statements are correct?\n\nI. Legal and beneficial title of the collateral is transferred to the buyer for the term of the repo.\nII. The buyer may sell the collateral to a third party during the repo term.\nIII. The seller retains all income such as coupons that accrue to the collateral during the repo period.\nIV. The buyer must return assets that are identical to those sold by the seller in the first leg.",
+          opts: ["I, II, and III", "II, III, and IV", "I, II, III, and IV", "I, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which of the following accurately distinguish a classic repo from a carry (sell/buyback)?\n\nI. Margining is mandatory under a classic repo but not under a carry.\nII. Classic repos can have open terms while carries must have fixed terms.\nIII. A classic repo is legally considered one transaction whereas a carry is considered two transactions.\nIV. In a classic repo, the buyer keeps all coupons received during the term.",
+          opts: ["I, II, and III", "I and III", "II and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Regarding margining in repos, which statements are correct?\n\nI. The initial margin or haircut requires the market value of collateral to exceed the proceeds of the repo at the start.\nII. The call trigger amount set by the SARB is applied to determine when a margin call is made.\nIII. Variation margin refers to the top-up amount required when collateral value falls below the threshold.\nIV. If collateral value exceeds the borrowed amount, the seller must provide additional collateral.",
+          opts: ["I, II, and III", "I, III, and IV", "II and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which statements about the treatment of manufactured payments (coupons) are correct?\n\nI. In a classic repo, the buyer receives the coupon as the registered owner.\nII. In a classic repo, the buyer must pay the coupon amount to the seller immediately.\nIII. In a carry, the buyer receives and keeps all coupons due during the term.\nIV. In a carry, the seller is compensated by a downward adjustment of the cash repayment amount.",
+          opts: ["I, II, and III", "II, III, and IV", "I, II, III, and IV", "I, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "According to the SARB's weekly repo framework, which statements about collateral valuation are correct?\n\nI. Bonds with residual maturity longer than 10 years require a haircut of 3.5%.\nII. Bonds with residual maturity between 1 and 10 years require a haircut of 2.5%.\nIII. Bonds, debentures and bills with residual maturity of up to 1 year require a haircut of 1%.\nIV. Treasury bills with maturities between 183 and 273 days are valued at the average discount rate from the previous Friday's auction for 273-day Treasury bills.",
+          opts: ["I, II, and III", "I and II", "I, II, III, and IV", "II, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which statements about the distinction between repos and securities lending are correct?\n\nI. In securities lending, the party receiving the assets is called the borrower, not the buyer.\nII. In securities lending, the party supplying the assets is the lender, not the seller.\nIII. Ownership of loaned securities passes to the borrower in securities lending.\nIV. The lender of securities in a scrip lending transaction is paid interest rather than a fee.",
+          opts: ["I, II, and IV", "I, II, and III", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Regarding reverse repos, which statements are correct?\n\nI. A reverse repo is the same transaction as a repo but viewed from the buyer's perspective.\nII. The party that reverses the bond in is using cash to obtain securities.\nIII. If an institution requires securities or has excess funds to invest, it creates a reverse repo.\nIV. In a reverse repo, the buyer agrees to resell the securities to the seller.",
+          opts: ["I, II, and III", "I, II, III, and IV", "II and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which statements about the benefits and uses of repos are correct?\n\nI. Repos are more flexible than NCDs because their maturities can vary from one day to six months or more.\nII. The cash lender in a reverse repo gets double security because if the borrower defaults, the lender already owns the collateral.\nIII. The lender in a reverse repo only loses money if both the repo counterparty and the bond issuer fail.\nIV. Repo counterparties include only central and commercial banks, not pension funds or non-financial corporates.",
+          opts: ["I, II, and IV", "I, III, and IV", "I, II, and III", "II, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which statements about the calculation of repurchase consideration are correct?\n\nI. The purchase consideration in leg one is based on the nominal value multiplied by the all-in price percentage.\nII. The repurchase consideration in leg two is calculated as the leg one consideration multiplied by (1 + i \u00d7 n/365).\nIII. The repo interest is paid by the buyer to the seller at maturity.\nIV. The day count convention used in the example for a three-month carry was 91 days.",
+          opts: ["I, II, and IV", "I, III, and IV", "II and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which statements about the SARB's longer-term reverse repos are correct?\n\nI. These transactions are used by the SARB to drain excess cash from the banking system.\nII. The banks act as asset buyers (money lenders) who reverse the bonds in.\nIII. These reverse repos are subject to haircut valuations.\nIV. Since March 2012, maturities have included 7, 14, 28, and 56 days.",
+          opts: ["I, II, and IV", "I, II, and III", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which statements correctly describe the repo market in South Africa?\n\nI. Repo transactions between the SARB and participating banks are executed according to the classic style.\nII. Sell/buybacks (carries) are conducted between banks and other counterparties in the market.\nIII. Carries in the South African market are mostly undocumented transactions with only confirmations showing trade details.\nIV. Carries require no initial or variation margining.",
+          opts: ["I, II, and III", "II, III, and IV", "I, II, III, and IV", "I, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Regarding the calculation of margin deficit in a repo, which statements are correct?\n\nI. Margin deficit equals repurchase consideration minus adjusted market value of collateral.\nII. The adjusted market value of collateral equals current market value divided by (1 + haircut rate).\nIII. A margin call is triggered when the margin deficit equals or exceeds the call trigger amount.\nIV. The call trigger amount set by the SARB is R10 million.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which statements correctly describe the repo terminology and party roles?\n\nI. The terms buyer and seller always refer to parties buying and selling the bonds in leg one.\nII. In leg one, the borrower of funds sells the bonds (repos it out).\nIII. In leg one, the lender of funds buys the bonds (reverses it in).\nIV. To repo out means to buy securities from others to obtain cash.",
+          opts: ["I, II, and IV", "I, II, and III", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which statements about bonds as underlying instruments in repos are correct?\n\nI. Repos are typical money market instruments but most are created with bonds as collateral assets.\nII. Understanding bond concepts such as coupon payments, nominal value, and all-in price is useful for studying repos.\nIII. The market value of a bond equals nominal value multiplied by the all-in price of the bond.\nIV. All-in price is determined by the current market yield of the bond.",
+          opts: ["I, II, and III", "I, II, and IV", "I, II, III, and IV", "II, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which statements about the maturity structure of repos are correct?\n\nI. Most repos have fixed maturities and are called term repos.\nII. Overnight repos in the interbank market have one-day maturities.\nIII. Open repos have unspecified maturity dates.\nIV. The maturity of a repo is dependent on the maturity of the underlying security.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Regarding cash-driven repo deals, which statements are correct?\n\nI. A bank may enter into a repurchase agreement with the SARB to obtain cash reserves for seven days.\nII. A bond dealer may purchase bonds outright and then repo them out to finance the same bonds used as collateral.\nIII. A fund manager anticipating a fall in bond yields would purchase bonds and immediately repo them out to finance the transaction.\nIV. Buying securities to earn a return on surplus cash is achieved through a reverse repurchase agreement.",
+          opts: ["I, II, and III", "I, II, and IV", "I, II, III, and IV", "II, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which statements about bond-driven repo deals are correct?\n\nI. A bank may reverse a bond in from another bank to obtain liquid assets required by prudential regulations.\nII. Up to 10% of prescribed liquid assets a bank must hold may be obtained through repurchase agreements.\nIII. Short selling a bond involves selling a bond not owned by the trader.\nIV. To cover a short position, a trader reverses a similar bond in from a repo dealer.",
+          opts: ["I, II, and IV", "I, III, and IV", "II, III, and IV", "I, II, and III"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which statements about the SARB's weekly repo calculations are correct?\n\nI. The required market value of collateral equals repurchase consideration multiplied by (1 + haircut rate).\nII. The adjusted market value of collateral must at least equal the repurchase consideration.\nIII. If collateral value falls significantly, the SARB will transfer excess margin cash back to participating banks on request.\nIV. Cash margins deposited earn interest at the ruling SABOR overnight rate.",
+          opts: ["I, II, and III", "I, II, and IV", "I, II, III, and IV", "II, III, and IV"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which statements correctly describe the differences between classic repos and collateralised loans?\n\nI. Both provide short-term finance against collateral assets.\nII. In a collateralised loan, the collateral is merely pledged to the party providing finance.\nIII. In a collateralised loan, ownership of the collateral passes to the provider of finance.\nIV. In a repo, the party providing cash takes legal ownership of the collateral for the term of the repo.",
+          opts: ["I, II, and IV", "I, II, and III", "I, III, and IV", "II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "In a classic repo, when a coupon payment date falls within the term of the agreement, who receives the coupon payment and what is this payment called?",
+          opts: ["The seller receives the payment, which is called a variation margin.", "The buyer receives the payment, which is called a manufactured payment.", "The seller receives the payment, which is called a manufactured payment.", "The buyer receives the payment, which is called a variation margin."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "A commercial bank has been allotted R200 million in the weekly repo auction for 7 days. The haircut rate is 3.5% and the repo rate is 9.5% per annum. What is the required market value of collateral that must be transferred?",
+          opts: ["R200,000,000", "R207,000,000", "R207,377,137", "R214,564,383"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which of the following best describes why a repo provides the cash lender with \"double security\"?",
+          opts: ["The lender receives both interest income and capital appreciation on the collateral.", "The lender already has ownership of the collateral and only loses money if both the repo counterparty and the bond issuer fail.", "The lender is protected by the SARB's guarantee and the initial margin requirement.", "The lender can claim from both the seller and the bond issuer simultaneously in case of default."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "What is the maximum percentage of prescribed liquid assets that a commercial bank may obtain through repurchase agreements due to banking regulations?",
+          opts: ["2%", "5%", "10%", "15%"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "In the context of the SARB's weekly repo, what is the call trigger amount that determines when a margin call must be made?",
+          opts: ["R1 million", "R3 million", "R5 million", "R10 million"],
+          correct: 2,
+          feedback: ""
+        },
+    ]
   },
+  // Repo and Carry Calculations — pick 4 from 10
   {
-    q: `Question 6: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
+    section: "Repo and Carry Calculations",
+    pick: 4,
+    pool: [
+        {
+          q: "A commercial bank is allotted R450,000,000 in a weekly refinancing auction for a term of seven days. If the repo rate is 8.75% per annum, what is the repurchase consideration (leg two) that must be returned to the South African Reserve Bank at maturity?",
+          opts: ["R450,755,137", "R450,756,849", "R453,937,500", "R450,107,877"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "A bond dealer enters into a classic repo with a purchase consideration of R280,000,000. The South African Reserve Bank stipulates a haircut rate of 3.5%. According to the required margining standards, what is the minimum required market value of collateral that must be transferred during leg one? (Note: Assume the repurchase consideration is R280,600,000).",
+          opts: ["R270,200,000", "R289,800,000", "R290,421,000", "R280,600,000"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A financial institution intends to use government bonds with a nominal value of R125,000,000 as collateral. If the current all-in price (AIP) of these bonds is 106.42580%, what is the current market value of the bonds?",
+          opts: ["R133,032,250", "R117,453,125", "R125,000,000", "R133,032,250,000"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "During a weekly repo transaction, the repurchase consideration is determined to be R500,850,000. On day four, the market value of the transferred securities falls to R510,500,000. If the applicable haircut rate is 2.5%, what is the adjusted market value of the collateral?",
+          opts: ["R497,737,500", "R523,262,500", "R498,048,780", "R500,850,000"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A trader performs a 91-day sell/buyback (carry) with a nominal bond value of R80,000,000 and an all-in market price of 102.15500%, at a rate of 8.4%. What is the cash amount (consideration) received by the trader in leg one?",
+          opts: ["R80,000,000", "R81,724,000", "R78,276,000", "R83,435,205.07"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "In a classic repo transaction involving a bond with a nominal value of R150,000,000, an AIP of 103.15650%, repurchase consideration of R150,400,000, a haircut of 3.5% and an adjusted market value of collateral of R144,200,000, what is the resulting margin deficit?",
+          opts: ["R5,000,000", "R150,400,000", "R6,200,000", "R1,200,000"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A bank enters into a three-month (92-day) carry transaction with a leg one consideration of R65,000,000. If the negotiated repo interest rate is 9.25% per annum, what is the total amount of repo interest to be paid at maturity?",
+          opts: ["R1,515,479.45", "R66,515,479", "R1,536,301", "R1,515,410.96"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "An institution is calculating the adjusted market value of Treasury bills with a current market value of R100,000,000. If these bills have a maturity of 182 days and the SARB-stipulated haircut for this security class is 1%, what is the adjusted market value?",
+          opts: ["R99,000,000", "R101,000,000", "R99,009,901", "R98,990,099"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A bank has a repurchase consideration of R300,546,575 and an adjusted market value of collateral of R296,011,483. Given that the call trigger amount set by the SARB is R5,000,000, what action is required?",
+          opts: ["No action.", "The bank must return R4,535,092 in excess margin to the SARB.", "The bank receives a margin call and must transfer a variation margin of R4,535,092.", "The bank receives a margin call and must transfer a variation margin of R5,000,000."],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "A fund manager enters into a 14-day reverse repo to invest surplus cash of R200,000,000 at a rate of 7.20%. What is the total repurchase consideration at the end of the term?",
+          opts: ["R200,552,329", "R200,544,000", "R201,440,000", "R200,276,164"],
+          correct: 0,
+          feedback: ""
+        },
+    ]
   },
+  // Other Money Market Instruments — pick 4 from 25
   {
-    q: `Question 7: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
+    section: "Other Money Market Instruments",
+    pick: 4,
+    pool: [
+        {
+          q: "Which of the following statements about Land Bank bills are correct?\n\nI. Land Bank bills are discount instruments issued by the Land and Agricultural Bank of South Africa.\nII. Land Bank bills qualify as liquid assets for banks' prudential requirements under the Banks Act.\nIII. Land Bank bills are issued exclusively through a tender auction process.\nIV. Land Bank bills may be used as collateral for SARB accommodation purposes.",
+          opts: ["I, II, and IV", "I and III", "II, III, and IV", "I and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about commercial paper are correct?\n\nI. Commercial paper may be issued by non-bank entities to acquire working capital or bridging finance.\nII. Commercial paper is typically an interest add-on instrument similar to a certificate of deposit.\nIII. Commercial paper issued for longer than 12 months is treated as a zero-coupon bond.\nIV. Commercial paper rates are normally quoted as a yield even though they are discount instruments.",
+          opts: ["I, III, and IV", "I and II", "II and IV", "I, II, and III"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "According to the Commercial Paper Notice, which of the following statements are correct?\n\nI. CP may only be issued and transferred in denominations of R1 million or more.\nII. CP may be issued by any private company regardless of its asset size.\nIII. Funds raised through CP may be used to grant money loans to the general public if the issuer is a government entity.\nIV. CP may be used to obtain overnight funding through market-making.",
+          opts: ["I and III", "II and IV", "I and II", "III and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about commercial paper disclosure are correct?\n\nI. An issuer of commercial paper must disclose its auditor's confirmation of compliance with the CP Notice.\nII. The CP Notice exists because issuing CP by a non-bank would otherwise constitute accepting deposits and contravene the Banks Act.\nIII. Unsecured commercial paper trades at lower discount rates than bank-endorsed paper because of lower risk.\nIV. Commercial paper can be listed or unlisted depending on the issuer's flexibility requirements.",
+          opts: ["I, II, and IV", "II and III", "I and IV", "I, II, and III"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Regarding Eskom's commercial paper, which of the following statements are correct?\n\nI. Eskom CP is unsecured and unlisted.\nII. Eskom makes a market in its own CP by quoting two-way prices.\nIII. Eskom CP is a STRATE category 2 instrument.\nIV. Eskom CP is issued with maturities up to 24 months.",
+          opts: ["I and II", "I, II, and III", "II and IV", "I, II, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about Transnet's commercial paper are correct?\n\nI. Transnet's commercial paper is listed on the JSE because it is issued under a domestic medium-term note programme.\nII. Transnet makes a secondary market in its own CP to enhance liquidity.\nIII. Transnet CP minimum denomination is R1 million nominal value.\nIV. Transnet CP maturities range between 3 and 12 months.",
+          opts: ["I, III, and IV", "II and III", "I and II", "I and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about asset-backed commercial paper (ABCP) are correct?\n\nI. ABCP is issued by a special purpose institution (SPI) or conduit.\nII. ABCP tenors generally do not exceed 270 days.\nIII. Investors in ABCP assume the credit risk of the underlying receivables.\nIV. ABCP proceeds are used primarily to purchase equity securities.",
+          opts: ["I, II, and III", "I and IV", "II and III", "I, II, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Regarding the regulation of securitisation schemes in South Africa, which of the following statements are correct?\n\nI. The Securitisation Notice specifies that CP issued by an SPI must be in minimum denominations of R1 million unless listed or government-guaranteed.\nII. Under the CP Notice, no Registrar approval is required for issuing CP, but non-compliance contravenes the Banks Act.\nIII. The Securitisation Notice requires specific Registrar approval for an SPI to issue CP.\nIV. SPIs that do not comply with the Securitisation Notice are still exempt from the Banks Act if they issue CP.",
+          opts: ["I, II, and III", "II and IV", "I and III", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about capital project bills (CPBs) are correct?\n\nI. A capital project bill (CPB) is another name for commercial paper used to fund capital projects or bridging finance.\nII. Trans-Caledon Tunnel Authority (TCTA) CPBs are listed on the JSE.\nIII. TCTA CPBs are issued for periods up to one year.\nIV. There is an active secondary market for TCTA bills because of high trading volume.",
+          opts: ["I and III", "II and IV", "I, II, and III", "I, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about promissory notes (PNs) are correct?\n\nI. A promissory note is defined as an unconditional promise in writing to pay a certain sum of money.\nII. The theoretical difference between a bill of exchange and a PN is that a bill is an order to pay while a PN is a promise to pay.\nIII. PNs issued by banks resemble negotiable certificates of deposit but are discount instruments.\nIV. PNs may be split into smaller denominations than R1 million.",
+          opts: ["I, II, and III", "I and IV", "II and III", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Regarding promissory notes issued by the Land Bank, which of the following are correct?\n\nI. Land Bank PNs are issued only for 91-day periods.\nII. PNs issued for more than one year are treated as zero-coupon notes.\nIII. Land Bank issues PNs because its Land Bank bills are restricted to financing agricultural cooperatives for specific purposes.\nIV. Land Bank PN rates are quoted as a yield but traded on a discount basis.",
+          opts: ["II, III, and IV", "I and II", "I, III, and IV", "II and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about call bonds are correct?\n\nI. Call bonds are STRATE category 4 money market instruments.\nII. The interest rate on a call bond is typically based on RODI plus a margin.\nIII. Call bonds always trade at par throughout their lifetime.\nIV. The issuer of a call bond is obligated to keep the bond for the full agreed term and cannot terminate early.",
+          opts: ["I, II, and III", "I and IV", "II and III", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about call bond mechanics are correct?\n\nI. Call bonds pay interest calculated daily on a simple basis and paid monthly in arrears.\nII. If an investor sells a call bond to another investor in the secondary market, the borrower becomes aware of the new owner and changes payment instructions.\nIII. Call bonds are issued in denominations of R1 million or multiples thereof.\nIV. No banking fees are paid by the investor in a call bond transaction.",
+          opts: ["I, II, and IV", "I, III, and IV", "II and III", "I and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about floating rate notes (FRNs) are correct?\n\nI. An FRN has a variable coupon rate equal to a reference rate plus a spread that remains constant over the life of the FRN.\nII. The reference rate for corporate FRNs in South Africa is typically the Treasury bill rate.\nIII. FRNs are useful when investors anticipate a rise in the Reserve Bank's repo rate.\nIV. FRNs always pay interest on a semi-annual basis.",
+          opts: ["I and III", "I, II, and IV", "II and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Regarding the coupon calculation of an FRN, which of the following statements are correct?\n\nI. The next coupon is calculated as 100 \u00d7 (i_ref + IS) \u00d7 n, where n = days between last coupon date and next coupon date divided by 365.\nII. The reference rate used for a coupon period is determined on the reset date (previous coupon date).\nIII. The initial spread (IS) is adjusted every coupon date based on the issuer's current credit rating.\nIV. If the initial spread is less than the market's required credit premium, the FRN will be issued at a discount below par.",
+          opts: ["I, II, and IV", "I and III", "II and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about FRN pricing after the issue date are correct?\n\nI. At any time after issue, the price of an FRN is the sum of the present values of all future cash flows.\nII. Future FRN coupons are estimated using the benchmark rate plus the trading spread (TS).\nIII. The current market price of an FRN is calculated by discounting future cash flows with the benchmark rate plus the trading spread (TS).\nIV. If the trading spread (TS) exceeds the initial spread (IS), the FRN will trade below par.",
+          opts: ["I, III, and IV", "I and II", "II and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about stepped rate notes (step-up notes) are correct?\n\nI. They are a type of floating rate note where the interest payment increases at regular intervals.\nII. The increase applies to the total coupon rate including both the reference rate and the spread.\nIII. Stepped rate notes are normally issued as callable instruments.\nIV. The issuer can terminate the note before maturity if interest rates rise disproportionately.",
+          opts: ["I, III, and IV", "II and IV", "I and II", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about benchmark money market information are correct?\n\nI. The SARB publishes Treasury bill rates on its website.\nII. The JSE publishes JIBAR rates including the overnight rate (RODI) and one-month JIBAR.\nIII. The STeFI benchmark includes a call deposit index based on the SABOR rate.\nIV. STeFI is a total return index with a base date of 1 October 2000.",
+          opts: ["I, II, and III", "I and IV", "II, III, and IV", "I, II, III, and IV"],
+          correct: 3,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about promissory notes issued by commercial banks are correct?\n\nI. A promissory note issued by a commercial bank for a three-year term would be purchased at a discount equal to the present value of the face amount.\nII. Banks issuing promissory notes must comply with the CP Notice because they are non-bank entities.\nIII. A promissory note can be created by a buyer issuing it in favour of a supplier, who then endorses it in blank and sells it to a bank.\nIV. Promissory notes created by private companies for short-term finance have largely been replaced by commercial paper bills.",
+          opts: ["I, III, and IV", "I and II", "II and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about call bond characteristics are correct?\n\nI. Call bonds are classified as having variable maturity dates because both issuer and investor can terminate after one day.\nII. Call bond interest is calculated on a compound daily basis and paid daily.\nIII. The borrower (issuer) typically keeps call bonds in custody for investors to minimise transport and delivery risks.\nIV. Call bonds are issued by parastatals, the Land Bank, and some securitisation SPIs.",
+          opts: ["I, III, and IV", "I and II", "II and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which of the following best describes the pricing of a floating rate note after its issue date?",
+          opts: ["The price is always equal to par because the coupon resets to market rates every quarter.", "The price is calculated by discounting estimated future coupons using the initial spread plus the benchmark rate, and the price remains constant.", "The price is calculated by discounting future cash flows with the benchmark rate plus the trading spread, while future coupons are estimated using the benchmark rate plus the initial spread.", "The price is determined solely by the current JIBAR rate and is independent of the issuer's credit quality."],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "What is the primary reason that Land Bank bills are attractive to the banking sector?",
+          opts: ["They offer a higher yield than Treasury bills.", "They qualify as liquid assets under the Banks Act and can be used as collateral for SARB accommodation.", "They are issued at a premium and provide capital gains at maturity.", "They are backed by a guarantee from the National Treasury."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "A company issues a one-year FRN with quarterly coupons at JIBAR + 1.50%. Three months after issue, the market perceives that the company's credit quality has deteriorated. Which of the following is most likely to occur?",
+          opts: ["The FRN will trade above par because the initial spread is fixed.", "The FRN's future coupons will increase automatically to reflect the higher credit risk.", "The FRN will trade below par because the trading spread now exceeds the initial spread.", "The FRN will be called by the issuer to avoid higher interest costs."],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which statement correctly distinguishes between the CP Notice and the Securitisation Notice?",
+          opts: ["The CP Notice requires Registrar approval for each CP issue, while the Securitisation Notice does not.", "The CP Notice applies only to banks, while the Securitisation Notice applies only to SPIs.", "The CP Notice requires no Registrar approval for issuing CP, whereas the Securitisation Notice requires specific Registrar approval for an SPI to issue CP.", "Both notices require that CP be listed on a licensed financial exchange."],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "An investor purchases a call bond with a nominal amount of R5 million. The interest rate is RODI + 40 basis points. Current RODI is 6.80% p.a. Which of the following correctly describes the interest calculation and payment?",
+          opts: ["The investor receives a fixed annual interest rate of 7.20% paid quarterly in arrears.", "Interest is calculated daily on a simple basis at 7.20% p.a. and paid monthly in arrears.", "Interest is calculated daily on a compound basis and paid at maturity.", "The investor receives interest at 6.80% p.a. paid monthly, with the 40 basis points paid as a lump sum at termination."],
+          correct: 1,
+          feedback: ""
+        },
+    ]
   },
+  // FRN Coupon Calculations — pick 1 from 5
   {
-    q: `Question 8: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
+    section: "FRN Coupon Calculations",
+    pick: 1,
+    pool: [
+        {
+          q: "A corporate entity issues a 12-month Floating Rate Note (FRN) with a nominal value of R50,000,000 for the period 1 March 20X1 to 1 March 20X2. The note pays interest quarterly, and the initial spread is set at 75 basis points above the 3-month JIBAR. The JIBAR rates fixed on the reset dates are: 1 March (6.40%), 1 June (6.65%), 1 September (6.80%), and 1 December (7.05%). At what annual interest rate will the settlement occurring on 1 June 20X1 be calculated?",
+          opts: ["7.15%", "7.40%", "6.40%", "7.15%"],
+          correct: 3,
+          feedback: ""
+        },
+        {
+          q: "A 12-month FRN is issued for the period 1 March 20X1 to 1 March 20X2 with quarterly interest payments. The initial spread is 110 basis points. The 3-month JIBAR fixings are: 1 March (6.20%), 1 June (6.45%), 1 September (6.75%), and 1 December (6.90%). At what annual interest rate will the settlement occurring on 1 September 20X1 be calculated?",
+          opts: ["7.55%", "7.30%", "7.85%", "6.45%"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "A corporate entity issues an FRN with a nominal value of R50,000,000 for the period 1 March 20X1 to 1 March 20X2. The note pays interest quarterly with an initial spread of 95 basis points. The 3-month JIBAR is fixed as follows: 1 March (6.50%), 1 June (6.80%), 1 September (7.15%), and 1 December (7.00%). At what annual interest rate will the settlement occurring on 1 December 20X1 be calculated?",
+          opts: ["7.45%", "7.95%", "8.10%", "7.15%"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "An FRN is issued for the period 1 March 20X1 to 1 March 20X2 with quarterly interest payments. The initial spread is 85 basis points. The 3-month JIBAR rates on the reset dates are: 1 March (6.35%), 1 June (6.60%), 1 September (6.95%), and 1 December (7.10%). At what annual interest rate will the final settlement occurring on 1 March 20X2 be calculated?",
+          opts: ["7.95%", "7.80%", "7.20%", "7.10%"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "A corporate entity issues a 12-month FRN for the period 1 March 20X1 to 1 March 20X2. The note pays interest quarterly, and the initial spread is 120 basis points. The 3-month JIBAR rates fixed on the reset dates are: 1 March (6.10%), 1 June (6.30%), 1 September (6.55%), and 1 December (6.40%). At what annual interest rate will the settlement occurring on 1 September 20X1 be calculated?",
+          opts: ["7.30%", "7.75%", "7.50%", "6.30%"],
+          correct: 2,
+          feedback: ""
+        },
+    ]
   },
+  // FRAs, Interest Rate Swaps and Derivatives — pick 5 from 20
   {
-    q: `Question 9: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
+    section: "FRAs, Interest Rate Swaps and Derivatives",
+    pick: 5,
+    pool: [
+        {
+          q: "Which of the following statements about Forward Rate Agreements (FRAs) are correct?\n\nI. The buyer of an FRA pays a fixed rate to the seller and receives a floating rate.\nII. The seller of an FRA receives a fixed rate from the buyer and pays a floating rate.\nIII. In South Africa, FRA settlement normally occurs on the maturity date at the end of the hedge period.\nIV. FRAs can be used by speculators who take \"naked\" positions without an underlying loan or investment.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following correctly describe the hedging strategies for borrowers and lenders using FRAs?\n\nI. A borrower with a floating rate loan who expects rates to rise should buy an FRA.\nII. A borrower with a floating rate loan who expects rates to fall should sell an FRA.\nIII. An investor with a floating rate investment who expects rates to fall should sell an FRA.\nIV. An investor with a fixed rate investment who expects rates to rise should buy an FRA.",
+          opts: ["I and III only", "I, II, and IV", "I, III, and IV", "II and IV only"],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "Which statements about interest rate swap (IRS) characteristics are correct?\n\nI. An interest rate swap is equivalent to a series of forward rate agreements.\nII. Under an IRS agreement, no exchange of any principal amount takes place.\nIII. FRAs settle in arrears while IRSs settle in advance.\nIV. Each reset period in a swap can be seen as similar to the hedging period of an FRA.",
+          opts: ["I, II, and III", "I, II, and IV", "II, III, and IV", "I, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Regarding the settlement calculation for interest rate swaps versus FRAs, which statements are correct?\n\nI. The swap settlement formula does not include a discounting factor because payment occurs in arrears.\nII. The FRA settlement formula includes a discounting factor because payment occurs in advance.\nIII. Both swap and FRA settlement formulas use the notional principal amount.\nIV. The swap settlement formula uses the same discounting factor as the FRA formula but with a different interest rate.",
+          opts: ["I, II, and III", "I, III, and IV", "II, III, and IV", "I, II, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which statements about bid-offer quotations for FRAs and interest rate swaps are correct?\n\nI. A market maker will always quote a bid rate that is lower than the offer rate in an FRA.\nII. A market maker will always quote a bid rate that is lower than the offer rate in an interest rate swap.\nIII. For a money market security like a Treasury bill, the bid is always higher than the offer.\nIV. A bank's income from FRA trading is secured by the spreads between their bids and offers.",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "II, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about interest rate caps and floors are correct?\n\nI. A cap provides a hedge against increasing interest rates for a floating rate borrower.\nII. A floor provides a hedge against decreasing interest rates for a floating rate investor.\nIII. If the reference JIBAR is above the strike rate on a reset date, a cap is in-the-money while a floor is out-of-the-money.\nIV. Caps and floors involve the actual exchange of the notional principal amount at maturity.",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Regarding caplets and floorets, which statements are correct?\n\nI. A caplet covering the period T3m to T6m provides protection for the 3-month period starting 3 months from the transaction date.\nII. The period (T1m to T4m) is typically not covered by a one-year cap because the 3-month JIBAR is already known on the transaction date.\nIII. A T6m to T9m flooret's reset date is at T6m with settlement at T9m.\nIV. The interest differential for a caplet is calculated at the end of the exposure period and paid at the beginning.",
+          opts: ["I and III", "I, II, and III", "I, III, and IV", "II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which statements about interest rate collars are correct?\n\nI. A borrower's collar involves buying a cap and selling a floor simultaneously.\nII. An investor's collar involves selling a cap and buying a floor simultaneously.\nIII. The premium earned by selling a floor reduces the net cost of a borrower's collar.\nIV. A zero-cost collar occurs when the cap and floor strike rates are equal.",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which statements about Eurodollar futures are correct?\n\nI. A Eurodollar futures contract fixes the rate of interest on a notional 3-month deposit for a specified future period.\nII. The standard contract size is $1 million notional.\nIII. Buying a Eurodollar futures contract is equivalent to making a notional deposit.\nIV. The futures price is expressed as the interest rate percentage (e.g., 3.495% p.a.).",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Regarding the relationship between Eurodollar futures price and interest rates, which statements are correct?\n\nI. The futures price is quoted as 100 minus the interest rate.\nII. A higher futures price implies a lower implied forward LIBOR.\nIII. A borrower wanting to protect against rising interest rates should take a long position in Eurodollar futures.\nIV. A depositor wanting to protect against falling interest rates should take a long position in Eurodollar futures.",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "II, III, and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which statements correctly describe the differences between FRAs and money market futures?\n\nI. FRAs are over-the-counter instruments while futures are exchange-traded.\nII. FRAs are tailor-made between two parties while futures are standardised.\nIII. To profit from an increase in rates, a trader buys an FRA or sells a STIR future.\nIV. FRAs have smaller, more standardised contract values compared to STIR futures.",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which statements about the comparison between Eurodollar futures and JIBAR futures are correct?\n\nI. Eurodollar futures use a 3-month LIBOR contract base while JIBAR futures use 3-month JIBAR.\nII. Eurodollar futures use a $1 million notional while JIBAR futures use R100,000 face value.\nIII. Eurodollar futures use a 360-day count convention while JIBAR futures use Actual/365.\nIV. Both contracts are physically settled at expiry.",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "Which statements about the pricing and valuation of caps, floors, and collars are correct?\n\nI. An out-of-the-money option has intrinsic value equal to the difference between the strike rate and the reference rate.\nII. Intrinsic value is only relevant for in-the-money options.\nIII. The time value of a cap/floor is affected by factors including time to maturity and volatility of the underlying JIBAR.\nIV. The premium of an option-style interest rate derivative consists of intrinsic value and time value.",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "II, III, and IV"],
+          correct: 3,
+          feedback: ""
+        },
+        {
+          q: "Which statements about terminating or reversing derivative positions are correct?\n\nI. Buyers of caps/floors have the flexibility to sell the instrument back to the bank that originally wrote it.\nII. A party that has purchased a cap has a short position in it.\nIII. A party that has written a floor has a long position in it.\nIV. Terminating a swap agreement prior to maturity is always cost-free and penalty-free.",
+          opts: ["I, II, and III", "I only", "I, III, and IV", "I and IV"],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Regarding the role of banks as intermediaries in interest rate swaps, which statements are correct?\n\nI. A swap dealer will quote different bid and offer rates to buyers and sellers.\nII. A bank can achieve a neutral risk position by being both long and short a swap of the same notional amount.\nIII. The bank's income from swap transactions is secured by the spread between bid and offer rates.\nIV. A swap buyer pays the offer rate while a swap seller receives the bid rate.",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "I, II, III, and IV"],
+          correct: 3,
+          feedback: ""
+        },
+        {
+          q: "Which statements correctly describe the characteristics of a 3\u00d76 FRA?\n\nI. It starts in 3 months' time and matures in 6 months' time.\nII. It offers protection for a period of 3 months.\nIII. The 3-month JIBAR on the reset date serves as the reference rate.\nIV. Settlement occurs at the beginning of the 6-month period.",
+          opts: ["I, II, and III", "I, II, and IV", "I, III, and IV", "I, II, III, and IV"],
+          correct: 0,
+          feedback: ""
+        },
+        {
+          q: "A company with a floating rate loan of R25 million expects interest rates to rise over the next 6 months. It enters into a 3\u00d79 FRA with a bank at a fixed rate of 7.5% p.a. On the reset date, the 6-month JIBAR is 8.2% p.a. Assuming 183 days in the 6-month period, which of the following statements is correct?",
+          opts: ["The company pays the bank approximately R84,274.96.", "The bank pays the company approximately R84,274.96.", "The bank pays the company approximately R84,214.96.", "The company pays the bank approximately R84,214.96."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following statements about the implied forward rate calculation is correct?",
+          opts: ["The implied forward rate is calculated by adding a fixed premium to the long-term spot rate minus the short-term spot rate.", "A market making bank would use government bond yields rather than certificate of deposit rates to calculate its forward rates.", "The implied 3\u00d76 forward rate is derived by borrowing for 6 months and investing for the first 3 months, then solving for the rate that equalises the two transactions.", "Swap fixed rates are determined by finding a rate that makes the sum of expected future fixed payments greater than the sum of floating payments to compensate the seller."],
+          correct: 2,
+          feedback: ""
+        },
+        {
+          q: "A South African investor has a floating rate investment that resets quarterly based on 3-month JIBAR. The investor expects interest rates to fall over the next year. Which derivative strategy would best hedge this exposure with caps/floors while allowing the investor to benefit if rates rise instead?",
+          opts: ["Sell an interest rate floor.", "Buy an interest rate floor.", "Buy an interest rate cap.", "Sell a borrower's collar."],
+          correct: 1,
+          feedback: ""
+        },
+        {
+          q: "Which of the following correctly describes a key difference between how FRAs and interest rate swaps settle in the South African market?",
+          opts: ["FRAs settle on the reset date using a discounted formula, while swaps settle at the end of each reset period without discounting.", "FRAs settle at the end of the period (in arrears) without discounting, while swaps settle on the reset date (in advance) using a discounted formula.", "Both FRAs and swaps settle on the reset date, but only FRAs use discounting because their notional amounts are larger.", "Both FRAs and swaps settle at the end of the period, but swaps use discounting because they cover multiple periods."],
+          correct: 0,
+          feedback: ""
+        },
+    ]
   },
-  {
-    q: `Question 10: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 11: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 12: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 13: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 14: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 15: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 16: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 17: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 18: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 19: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 20: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 21: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 22: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 23: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 24: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 25: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 26: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 27: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 28: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 29: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 30: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 31: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 32: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 33: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 34: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 35: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 36: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 37: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 38: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 39: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 40: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 41: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 42: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 43: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 44: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 45: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 46: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 47: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 48: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 49: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  },
-  {
-    q: `Question 50: Write your question here?`,
-    opts: ["Option A", "Option B", "Option C", "Option D"],
-    correct: 0,
-    feedback: ""
-  }
 ];
+const ALL_QUESTIONS = QUESTION_BANK.flatMap(s => s.pool);
 
 // Index 4 = "No Answer" — the default selection for every question
 const NO_ANSWER_IDX = 4;
 
+// activeQuestions holds the shuffled order for each attempt
+let activeQuestions = pickFromBank();
+
 const MAX_SECONDS = 3600;
 let current = 0, timer = null, elapsed = 0;
 // All questions start with "No Answer" (index 4) selected by default
-let answers = new Array(QUESTIONS.length).fill(NO_ANSWER_IDX);
+let answers = new Array(activeQuestions.length).fill(NO_ANSWER_IDX);
 const SCORE_CIRC = 364.4;
 
 // ── TAB SWITCH DETECTION ──
@@ -1366,13 +2490,14 @@ function show(id) {
   document.getElementById(id).classList.add('active');
 }
 
-function goHome() { clearInterval(timer); show('screen-start'); }
+function goHome() { clearInterval(timer); clearProgress(); checkResumeBanner(); show('screen-start'); }
 
 function startQuiz() {
+  activeQuestions = pickFromBank();
   current = 0;
-  answers     = new Array(QUESTIONS.length).fill(NO_ANSWER_IDX);
-  timePerQ    = new Array(QUESTIONS.length).fill(0);
-  shuffleMaps = QUESTIONS.map(() => shuffle([0,1,2,3]));
+  answers     = new Array(activeQuestions.length).fill(NO_ANSWER_IDX);
+  timePerQ    = new Array(activeQuestions.length).fill(0);
+  shuffleMaps = activeQuestions.map(() => shuffle([0,1,2,3]));
   elapsed = 0;
   qStartTime = 0;
   tabSwitchCount = 0;
@@ -1386,18 +2511,18 @@ function startQuiz() {
 function buildBubbles() {
   const grid = document.getElementById('bubble-grid');
   grid.innerHTML = '';
-  QUESTIONS.forEach((_, i) => {
+  activeQuestions.forEach((_, i) => {
     const b = document.createElement('button');
     b.textContent = i + 1;
     b.className = 'bubble';
-    b.onclick = () => { recordTimeOnQuestion(); current = i; renderQuestion(); };
+    b.onclick = () => { recordTimeOnQuestion(); current = i; renderQuestion(); saveProgress(); };
     b.id = `bubble-${i}`;
     grid.appendChild(b);
   });
 }
 
 function updateBubbles() {
-  QUESTIONS.forEach((_, i) => {
+  activeQuestions.forEach((_, i) => {
     const b = document.getElementById(`bubble-${i}`);
     if (!b) return;
     // "answered" only when the user explicitly picked A–D (not No Answer)
@@ -1414,6 +2539,7 @@ function startTimer() {
   timer = setInterval(() => {
     elapsed++;
     updateTimer();
+    if (elapsed % 30 === 0) saveProgress();
     if (elapsed >= MAX_SECONDS) { clearInterval(timer); showResults(); }
   }, 1000);
 }
@@ -1428,11 +2554,11 @@ function updateTimer() {
 }
 
 function renderQuestion() {
-  const q = QUESTIONS[current];
-  document.getElementById('q-label').textContent = `Question ${current+1} of ${QUESTIONS.length}`;
+  const q = activeQuestions[current];
+  document.getElementById('q-label').textContent = `Question ${current+1} of ${activeQuestions.length}`;
   document.getElementById('q-num').textContent = `Question ${current+1}`;
   document.getElementById('q-text').textContent = q.q;
-  document.getElementById('progress-fill').style.width = `${((current+1)/QUESTIONS.length)*100}%`;
+  document.getElementById('progress-fill').style.width = `${((current+1)/activeQuestions.length)*100}%`;
 
   const labels = ['A','B','C','D','E'];
   const grid = document.getElementById('options-grid');
@@ -1474,6 +2600,7 @@ function selectOption(origIdx) {
     }
   });
   updateBubbles();
+  saveProgress();
 }
 
 function prevQuestion() {
@@ -1481,10 +2608,11 @@ function prevQuestion() {
   recordTimeOnQuestion();
   current--;
   renderQuestion();
+  saveProgress();
 }
 
 function nextQuestion() {
-  if (current === QUESTIONS.length - 1) {
+  if (current === activeQuestions.length - 1) {
     recordTimeOnQuestion();
     showConfirm();
     return;
@@ -1492,6 +2620,7 @@ function nextQuestion() {
   recordTimeOnQuestion();
   current++;
   renderQuestion();
+  saveProgress();
 }
 
 function showConfirm() {
@@ -1501,7 +2630,7 @@ function showConfirm() {
   const noAnsCount = answers.filter(a => a === NO_ANSWER_IDX).length;
   const statsEl = document.getElementById('confirm-stats');
   statsEl.innerHTML = `
-    <div class="cstat"><span class="cstat-dot answered"></span>${answered} of ${QUESTIONS.length} answered</div>
+    <div class="cstat"><span class="cstat-dot answered"></span>${answered} of ${activeQuestions.length} answered</div>
     <div class="cstat"><span class="cstat-dot no-ans"></span>${noAnsCount} left as No Answer</div>
   `;
   show('screen-confirm');
@@ -1522,6 +2651,15 @@ let reviewIdx   = 0;   // current position in reviewQueue
 // ── SHUFFLE (feature 3) ──
 let shuffleMaps = [];
 
+
+function pickFromBank() {
+  const selected = [];
+  QUESTION_BANK.forEach(section => {
+    const pool = shuffle([...section.pool]);
+    selected.push(...pool.slice(0, section.pick));
+  });
+  return selected;
+}
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -1548,9 +2686,9 @@ function fmtTime(s) {
 
 function startReview() {
   // Build queue of failed questions (wrong answer OR no answer)
-  reviewQueue = QUESTIONS
+  reviewQueue = activeQuestions
     .map((q, i) => i)
-    .filter(i => answers[i] !== QUESTIONS[i].correct);
+    .filter(i => answers[i] !== activeQuestions[i].correct);
 
   if (reviewQueue.length === 0) return; // shouldn't happen but guard anyway
   reviewIdx = 0;
@@ -1580,7 +2718,7 @@ function updateReviewDots() {
 
 function renderReview() {
   const qi      = reviewQueue[reviewIdx];
-  const q       = QUESTIONS[qi];
+  const q       = activeQuestions[qi];
   const userAns = answers[qi];
   const labels  = ['A','B','C','D','E'];
 
@@ -1644,7 +2782,7 @@ function reviewNext() {
 function goToQuestion() {
   const input = document.getElementById('goto-input');
   const n = parseInt(input.value, 10);
-  if (!n || n < 1 || n > QUESTIONS.length) {
+  if (!n || n < 1 || n > activeQuestions.length) {
     input.style.borderColor = 'rgba(224,85,85,0.6)';
     setTimeout(() => input.style.borderColor = '', 800);
     return;
@@ -1658,13 +2796,14 @@ function goToQuestion() {
 function showResults() {
   recordTimeOnQuestion();
   clearInterval(timer);
+  clearProgress();
   trackingActive = false;
   document.getElementById('tab-toast').classList.remove('visible');
   show('screen-results');
 
   // Show/hide review button depending on whether there are failures
   const reviewBtn = document.getElementById('review-btn');
-  const failCount = answers.filter((a, i) => a !== QUESTIONS[i].correct).length;
+  const failCount = answers.filter((a, i) => a !== activeQuestions[i].correct).length;
   reviewBtn.style.display = failCount > 0 ? 'inline-flex' : 'none';
   const tabEl = document.getElementById('tab-switch-result');
   if (tabSwitchCount === 0) {
@@ -1688,14 +2827,16 @@ function showResults() {
   }
 
   // "No Answer" counts as wrong (same as any incorrect answer)
-  const score = answers.filter((a, i) => a === QUESTIONS[i].correct).length;
-  const pct = Math.round((score / QUESTIONS.length) * 100);
+  const score   = answers.filter((a, i) => a === activeQuestions[i].correct).length;
+  const rawPct  = Math.round((score / activeQuestions.length) * 100);
+  const penalty = tabSwitchCount * 2;
+  const finalPct = Math.max(0, rawPct - penalty);
 
-  document.getElementById('score-big').textContent = `${score}/${QUESTIONS.length}`;
-  document.getElementById('score-pct').textContent = `${pct}%`;
+  document.getElementById('score-big').textContent = `${score}/${activeQuestions.length}`;
+  document.getElementById('score-pct').textContent = `${finalPct}%`;
 
-  const PASS_MARK = 0.85;
-  const passed = (score / QUESTIONS.length) >= PASS_MARK;
+  const PASS_MARK = 0.80;
+  const passed = (finalPct / 100) >= PASS_MARK;
 
   const badge = document.getElementById('verdict-badge');
   badge.style.display = 'inline-flex';
@@ -1705,21 +2846,26 @@ function showResults() {
     : `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> FAILED`;
 
   document.getElementById('results-title').textContent = passed ? 'Well done!' : 'Better luck next time.';
-  document.getElementById('results-subtitle').textContent = passed
-    ? `You scored ${pct}% — above the 85% pass mark.`
-    : `You scored ${pct}% — the pass mark is 85%. Give it another try.`;
+  if (penalty > 0) {
+    document.getElementById('results-subtitle').textContent =
+      `Raw score: ${rawPct}%  ·  Tab penalty: −${penalty}% (${tabSwitchCount} switch${tabSwitchCount > 1 ? 'es' : ''})  ·  Final: ${finalPct}%`;
+  } else {
+    document.getElementById('results-subtitle').textContent = passed
+      ? `You scored ${finalPct}% — above the 80% pass mark.`
+      : `You scored ${finalPct}% — the pass mark is 80%. Give it another try.`;
+  }
 
   setTimeout(() => {
     const arc = document.getElementById('score-arc');
     arc.style.transition = 'stroke-dashoffset 1s cubic-bezier(0.4,0,0.2,1)';
-    arc.style.strokeDashoffset = SCORE_CIRC - (score / QUESTIONS.length) * SCORE_CIRC;
-    arc.style.stroke = pct >= 80 ? 'var(--correct)' : pct >= 50 ? 'var(--gold)' : 'var(--wrong)';
+    arc.style.strokeDashoffset = SCORE_CIRC - (finalPct / 100) * SCORE_CIRC;
+    arc.style.stroke = finalPct >= 80 ? 'var(--correct)' : finalPct >= 50 ? 'var(--gold)' : 'var(--wrong)';
   }, 100);
 
   // Save attempt to history
   try {
     const hist = JSON.parse(localStorage.getItem('mmExamHistory') || '[]');
-    hist.unshift({ date: new Date().toISOString(), score, total: QUESTIONS.length, elapsed, passed, tabs: tabSwitchCount });
+    hist.unshift({ date: new Date().toISOString(), score, total: activeQuestions.length, elapsed, passed, tabs: tabSwitchCount, rawPct, penalty, finalPct });
     localStorage.setItem('mmExamHistory', JSON.stringify(hist.slice(0, 10)));
     renderHistory();
   } catch(e) {}
@@ -1739,18 +2885,22 @@ function renderHistory() {
       const d    = new Date(h.date);
       const date = d.toLocaleDateString('en-ZA', { day: '2-digit', month: 'short', year: '2-digit' });
       const time = d.toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' });
-      const pct  = Math.round((h.score / h.total) * 100);
+      const pct  = h.finalPct !== undefined ? h.finalPct : Math.round((h.score / h.total) * 100);
       const dur  = fmtTime(h.elapsed);
       const tabs = (h.tabs === undefined || h.tabs === 0)
         ? `<span class="history-tab-clean">✓ Clean</span>`
         : `<span class="history-tab-flagged">${h.tabs} switch${h.tabs > 1 ? 'es' : ''}</span>`;
+      const penaltyTag = (h.penalty && h.penalty > 0)
+        ? `<span class="history-penalty">−${h.penalty}%</span>`
+        : '';
       return `<div class="history-row">
         <span class="history-num">#${idx + 1}</span>
         <span class="history-date">${date} ${time}</span>
         <span class="history-score">${h.score} / ${h.total}</span>
         <span class="history-time">⏱ ${dur}</span>
         ${tabs}
-        <span class="history-pct ${h.passed ? 'pass' : 'fail'}">${pct}%</span>
+        ${penaltyTag}
+        <span class="history-pct ${h.passed ? 'pass' : 'fail'}">${pct}% — ${h.passed ? 'PASS' : 'FAIL'}</span>
       </div>`;
     }).join('');
     el.innerHTML =
@@ -1799,7 +2949,7 @@ function showTimeBreakdown() {
 
   const labels = ['A','B','C','D','E'];
   const total  = timePerQ.reduce((s, t) => s + t, 0);
-  const avg    = QUESTIONS.length ? Math.round(total / QUESTIONS.length) : 0;
+  const avg    = activeQuestions.length ? Math.round(total / activeQuestions.length) : 0;
   const maxT   = Math.max(...timePerQ);
   const slowestIdx = timePerQ.indexOf(maxT);
 
@@ -1814,7 +2964,7 @@ function showTimeBreakdown() {
   const list = document.getElementById('breakdown-list');
   list.innerHTML = '';
 
-  QUESTIONS.forEach((q, i) => {
+  activeQuestions.forEach((q, i) => {
     const userAns   = answers[i];
     const correct   = userAns === q.correct;
     const noAns     = userAns === NO_ANSWER_IDX;
@@ -1873,6 +3023,113 @@ function toggleBreakdownRow(i) {
   const row = document.getElementById('bdrow-' + i);
   if (row) row.classList.toggle('open');
 }
+
+// ── AUTO-SAVE PROGRESS ──
+const PROGRESS_KEY = 'mmExamProgress';
+
+function saveProgress() {
+  if (!trackingActive) return;
+  try {
+    const questionOrder = activeQuestions.map(q => ALL_QUESTIONS.indexOf(q));
+    const state = {
+      questionOrder,
+      answers: [...answers],
+      current,
+      elapsed,
+      shuffleMaps: shuffleMaps.map(m => [...m]),
+      tabSwitchCount,
+      savedAt: Date.now()
+    };
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(state));
+  } catch(e) {}
+}
+
+function clearProgress() {
+  try { localStorage.removeItem(PROGRESS_KEY); } catch(e) {}
+}
+
+function loadSavedProgress() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return null;
+    const state = JSON.parse(raw);
+    // Discard saves older than 24 hours
+    if (Date.now() - state.savedAt > 86400000) { clearProgress(); return null; }
+    return state;
+  } catch(e) { return null; }
+}
+
+function checkResumeBanner() {
+  const state = loadSavedProgress();
+  const banner = document.getElementById('resume-banner');
+  if (!banner) return;
+  if (!state) { banner.style.display = 'none'; return; }
+  const answered = state.answers.filter(a => a !== NO_ANSWER_IDX).length;
+  const total    = state.questionOrder.length;
+  const mins     = Math.floor(state.elapsed / 60);
+  const secs     = state.elapsed % 60;
+  const timeStr  = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+  document.getElementById('resume-banner-sub').textContent =
+    `Q${state.current + 1} of ${total} • ${answered} answered • ${timeStr} elapsed`;
+  banner.style.display = 'flex';
+}
+
+function resumeQuiz() {
+  const state = loadSavedProgress();
+  if (!state) { startQuiz(); return; }
+  try {
+    activeQuestions = state.questionOrder.map(i => ALL_QUESTIONS[i]);
+    answers      = state.answers;
+    current      = state.current;
+    elapsed      = state.elapsed;
+    shuffleMaps  = state.shuffleMaps;
+    tabSwitchCount = state.tabSwitchCount || 0;
+    timePerQ     = new Array(activeQuestions.length).fill(0);
+    qStartTime   = elapsed;
+    trackingActive = true;
+    show('screen-quiz');
+    buildBubbles();
+    startTimer();
+    renderQuestion();
+  } catch(e) { startQuiz(); }
+}
+
+function discardAndStart() {
+  clearProgress();
+  document.getElementById('resume-banner').style.display = 'none';
+  startQuiz();
+}
+
+// ── DARK / LIGHT MODE TOGGLE ──
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const moon = document.getElementById('theme-icon-moon');
+  const sun  = document.getElementById('theme-icon-sun');
+  if (theme === 'light') {
+    moon.style.display = 'none';
+    sun.style.display  = 'block';
+  } else {
+    moon.style.display = 'block';
+    sun.style.display  = 'none';
+  }
+  try { localStorage.setItem('mmTheme', theme); } catch(e) {}
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+}
+
+// ── INIT ON LOAD ──
+(function init() {
+  // Restore theme preference
+  try {
+    const saved = localStorage.getItem('mmTheme') || 'dark';
+    applyTheme(saved);
+  } catch(e) { applyTheme('dark'); }
+  // Show resume banner if a session was saved
+  checkResumeBanner();
+})();
 
 </script>
 <!-- CLEAR HISTORY MODAL -->
