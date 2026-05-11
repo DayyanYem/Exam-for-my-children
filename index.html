@@ -790,22 +790,25 @@
     transition: background var(--transition), border-color var(--transition);
   }
   .review-dot.active { background: var(--wrong); border-color: var(--wrong); }
-  /* ── LIGHT MODE THEME ── */
+  /* ── LIGHT MODE THEME: Parchment & Mahogany ── */
   [data-theme="light"] {
-    --navy:         #F0F2F8;
+    --navy:         #FAF7F2;
     --navy-mid:     #FFFFFF;
-    --navy-surface: #E4E8F2;
-    --navy-card:    #D8DDEE;
-    --text:         #1A2438;
-    --text-muted:   #4E5E7A;
-    --text-dim:     #8A97B4;
+    --navy-surface: #EDE8DF;
+    --navy-card:    #E4DDD3;
+    --gold:         #7A4F1D;
+    --gold-light:   #9B6B35;
+    --gold-dim:     rgba(122,79,29,0.12);
+    --text:         #1E1A14;
+    --text-muted:   #6B5B47;
+    --text-dim:     #9C8A74;
   }
   [data-theme="light"] body {
     background-image:
-      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(201,168,76,0.08) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 50% at 10% 90%, rgba(200,210,235,0.6) 0%, transparent 70%);
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(122,79,29,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 90%, rgba(237,232,223,0.8) 0%, transparent 70%);
   }
-  [data-theme="light"] .modal-overlay { background: rgba(200,210,235,0.7); }
+  [data-theme="light"] .modal-overlay { background: rgba(237,232,223,0.75); }
 
   /* ── THEME TOGGLE BUTTON ── */
   .theme-toggle {
@@ -818,7 +821,7 @@
     transition: background var(--transition), border-color var(--transition);
     flex-shrink: 0;
   }
-  [data-theme="light"] .theme-toggle { border-color: rgba(0,0,0,0.1); }
+  [data-theme="light"] .theme-toggle { border-color: rgba(122,79,29,0.2); }
   .theme-toggle:hover { background: var(--navy-card); }
   .theme-toggle svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .topbar-right { display: flex; align-items: center; gap: 8px; }
@@ -852,7 +855,7 @@
     border: 1px solid rgba(255,255,255,0.12);
   }
   .btn-resume.ghost:hover { border-color: rgba(255,255,255,0.25); color: var(--text); }
-  [data-theme="light"] .btn-resume.ghost { border-color: rgba(0,0,0,0.15); }
+  [data-theme="light"] .btn-resume.ghost { border-color: rgba(122,79,29,0.2); }
 
   @media (max-width: 640px) {
     .resume-banner { flex-direction: column; align-items: flex-start; }
@@ -994,7 +997,7 @@
           <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           50 questions
         </div>
-        <div class="pill pill-pass">
+        <div class="pill">
           <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           Pass mark: 80%
         </div>
@@ -2464,33 +2467,58 @@ let current = 0, timer = null, elapsed = 0;
 let answers = new Array(activeQuestions.length).fill(NO_ANSWER_IDX);
 const SCORE_CIRC = 364.4;
 
-// ── TAB SWITCH DETECTION ──
-let tabSwitchCount = 0;
-let toastTimer = null;
-let trackingActive = false; // only track during an active quiz
+// ── TAB / WINDOW SWITCH DETECTION ──
+let tabSwitchCount  = 0;
+let toastTimer      = null;
+let trackingActive  = false;
+let awayFromExam    = false;  // true once the student has left
+let switchDebounce  = null;   // consolidates blur + visibilitychange firing together
 
-document.addEventListener('visibilitychange', () => {
-  if (!trackingActive) return;
-  if (document.hidden) {
-    // User left the tab
+function showSwitchToast() {
+  const countEl = document.getElementById('tab-toast-count');
+  countEl.textContent = tabSwitchCount === 1 ? '1 switch' : `${tabSwitchCount} switches`;
+  const toast = document.getElementById('tab-toast');
+  toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 4000);
+}
+
+function handleLeave() {
+  if (!trackingActive || awayFromExam) return;
+  // Debounce: if blur + visibilitychange both fire within 100ms, only count once
+  clearTimeout(switchDebounce);
+  switchDebounce = setTimeout(() => {
+    awayFromExam = true;
     tabSwitchCount++;
-  } else {
-    // User returned — show toast
-    const countEl = document.getElementById('tab-toast-count');
-    countEl.textContent = tabSwitchCount === 1 ? '1 switch' : `${tabSwitchCount} switches`;
-    const toast = document.getElementById('tab-toast');
-    toast.classList.add('visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('visible'), 4000);
+    saveProgress();
+  }, 100);
+}
+
+function handleReturn() {
+  if (!trackingActive) return;
+  clearTimeout(switchDebounce); // cancel pending leave if they returned very quickly
+  if (awayFromExam) {
+    awayFromExam = false;
+    showSwitchToast();
   }
+}
+
+// Browser tab switch (another tab in the same browser window)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { handleLeave(); } else { handleReturn(); }
 });
+
+// App / window switch (Word, Excel, another browser window, etc.)
+// blur fires when the browser window loses OS focus
+window.addEventListener('blur',  () => { if (!document.hidden) handleLeave();  });
+window.addEventListener('focus', () => { if (!document.hidden) handleReturn(); });
 
 function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
 
-function goHome() { clearInterval(timer); clearProgress(); checkResumeBanner(); show('screen-start'); }
+function goHome() { clearInterval(timer); clearProgress(); trackingActive = false; awayFromExam = false; clearTimeout(switchDebounce); checkResumeBanner(); show('screen-start'); }
 
 function startQuiz() {
   activeQuestions = pickFromBank();
@@ -2501,6 +2529,8 @@ function startQuiz() {
   elapsed = 0;
   qStartTime = 0;
   tabSwitchCount = 0;
+  awayFromExam   = false;
+  clearTimeout(switchDebounce);
   trackingActive = true;
   show('screen-quiz');
   buildBubbles();
@@ -3086,6 +3116,8 @@ function resumeQuiz() {
     tabSwitchCount = state.tabSwitchCount || 0;
     timePerQ     = new Array(activeQuestions.length).fill(0);
     qStartTime   = elapsed;
+    awayFromExam   = false;
+    clearTimeout(switchDebounce);
     trackingActive = true;
     show('screen-quiz');
     buildBubbles();
@@ -3122,11 +3154,11 @@ function toggleTheme() {
 
 // ── INIT ON LOAD ──
 (function init() {
-  // Restore theme preference
+  // Restore theme preference — default is light (Parchment & Mahogany)
   try {
-    const saved = localStorage.getItem('mmTheme') || 'dark';
+    const saved = localStorage.getItem('mmTheme') || 'light';
     applyTheme(saved);
-  } catch(e) { applyTheme('dark'); }
+  } catch(e) { applyTheme('light'); }
   // Show resume banner if a session was saved
   checkResumeBanner();
 })();
